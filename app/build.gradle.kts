@@ -102,7 +102,7 @@ application {
 }
 
 javafx {
-    version = "25.0.3"
+    version = "25.0.5"
     modules("javafx.controls", "javafx.web", "javafx.fxml", "javafx.graphics", "javafx.swing")
 }
 

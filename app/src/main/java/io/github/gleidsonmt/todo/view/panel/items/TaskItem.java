@@ -1,6 +1,9 @@
 package io.github.gleidsonmt.todo.view.panel.items;
 
 import io.github.gleidsonmt.todo.global.Global;
+import io.github.gleidsonmt.todo.utils.RecurrenceUtils;
+import io.github.gleidsonmt.todo.view.panel.containers.ListContainer;
+import io.github.gleidsonmt.todo.view.panel.containers.sections.SingleSection;
 import io.github.gleidsonmt.todo.view.panel.events.TaskChangeEvent;
 import io.github.gleidsonmt.todo.view.panel.input.menu.TaskItemContextMenu;
 import io.github.gleidsonmt.todo.view.panel.items.options.Options;
@@ -114,8 +117,15 @@ public class TaskItem extends GridToggle {
                 this.text.getStyleClass().remove("strike");
             }
             fireEvent(TaskChangeEvent.COMPLETE);
-
-            this.viewModel.duplicate();
+//            this.viewModel.duplicate();
+            if (getViewModel().isCompleted() && getViewModel().getRecurrence() != null) {
+                System.out.println("this.getParent() = " + this.getParent());
+                System.out.println("(this.getParent() instanceof SingleSection) = " + (this.getParent() instanceof SingleSection));
+                TaskViewModel temp = RecurrenceUtils.converge(getViewModel());
+                if (this.getParent().getParent() instanceof ListContainer section) {
+                    section.getData().addAll(temp);
+                }
+            }
         });
 
         this.text.getStyleClass().add(completedProperty().get() ? "strike" : "");

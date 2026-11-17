@@ -57,7 +57,9 @@ public class MultipleBlockSection extends Section {
                 var found = new DaoRecurrence().findWhere("task_id = " + viewModel.getId());
                 RecurrenceMapper converter = RecurrenceMapper.INSTANCE;
 
-                found.ifPresent(recurrence -> getNode().setValue(converter.toViewModel(recurrence)));
+                found.ifPresent(recurrence -> {
+                    getNode().setValue(converter.toViewModel(recurrence));
+                });
 
                 getNode().valueProperty().addListener((_, _, newValue) -> {
                     if (newValue != null) {

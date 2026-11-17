@@ -3,11 +3,14 @@
 package io.github.gleidsonmt.todo.view.panel.containers;
 
 import io.github.gleidsonmt.todo.model.ToDoTask;
+import io.github.gleidsonmt.todo.model.recurrence.Recurrence;
+import io.github.gleidsonmt.todo.utils.RecurrenceUtils;
 import io.github.gleidsonmt.todo.view.panel.containers.sections.Comparators;
 import io.github.gleidsonmt.todo.view.panel.containers.sections.SingleSection;
 import io.github.gleidsonmt.todo.view.panel.items.TaskItem;
 import io.github.gleidsonmt.todo.view_model.ListViewModel;
 import io.github.gleidsonmt.todo.view_model.TaskViewModel;
+import io.github.gleidsonmt.todo.view_model.map.TaskMapper;
 import javafx.beans.Observable;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.ObjectProperty;
@@ -34,7 +37,7 @@ import java.util.Comparator;
 public abstract class ListContainer extends VBox {
 
     protected ObservableList<TaskViewModel> data = FXCollections.observableArrayList(
-            viewModel -> new Observable[] {
+            viewModel -> new Observable[]{
                     viewModel.completedProperty(),
                     viewModel.dueDateProperty(),
                     viewModel.importantProperty(),
@@ -82,6 +85,7 @@ public abstract class ListContainer extends VBox {
                 if (c.wasUpdated()) { // if one of the task items are updated
                     for (TaskViewModel model : c.getList()) {
                         // cal his update method
+
                         model.update();
 
                     }

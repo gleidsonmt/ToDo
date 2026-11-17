@@ -161,9 +161,10 @@ public class TaskViewModel extends ViewModel {
     }
 
     public void duplicate() {
-//        ToDoTask viewModel = converter.toDTO(this);
-//        System.out.println("this = " + this);
-//        System.out.println("viewModel = " + viewModel);
+        ToDoTask dto = converter.toDTO(this);
+        System.out.println("this = " + this);
+        System.out.println("viewModel = " + dto);
+//        dao.store(dto);
 //        return viewModel;
     }
 

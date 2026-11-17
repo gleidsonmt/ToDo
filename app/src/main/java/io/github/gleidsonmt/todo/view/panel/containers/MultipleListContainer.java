@@ -86,7 +86,6 @@ public class MultipleListContainer extends ListContainer {
                                     data.filtered(el -> !el.isCompleted() && el.getListID() == viewModel.getId()) :
                                     data.filtered(el -> el.isCompleted() && el.getListID() == viewModel.getId())
                     );
-                    System.out.println("item.getSortedList() = " + item.getSortedList());
 
                     if (!item.getSortedList().isEmpty()) {
                         this.getChildren().addFirst(item);

@@ -26,6 +26,11 @@ public interface RecurrenceMapper extends GenericMapper<RecurrenceViewModel, Rec
     @Override
     RecurrenceViewModel toViewModel(Recurrence dto, @MappingTarget RecurrenceViewModel model);
 
+    @Mapping(target = "name", ignore = true)
+    @Mapping(target = "daysOfWeek", source = "daysOfWeek", qualifiedByName = "toAll")
+    @Override
+    RecurrenceViewModel toViewModel(Recurrence dto);
+
     @Named("toAll")
     default Set<DayOfWeek> toAll(Set<DayOfWeek> dayOfWeeks) {
         return dayOfWeeks.isEmpty() ? new TreeSet<>(List.of(DayOfWeek.values())) : dayOfWeeks;
