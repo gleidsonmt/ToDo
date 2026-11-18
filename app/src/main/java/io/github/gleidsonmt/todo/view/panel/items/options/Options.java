@@ -3,10 +3,6 @@ package io.github.gleidsonmt.todo.view.panel.items.options;
 import io.github.gleidsonmt.glad.controls.icon.Icon;
 import io.github.gleidsonmt.todo.bd.dao.DaoList;
 import io.github.gleidsonmt.todo.bd.dao.DaoRecurrence;
-import io.github.gleidsonmt.todo.bd.dao.DaoTask;
-import io.github.gleidsonmt.todo.global.Global;
-import io.github.gleidsonmt.todo.global.TaskPresenter;
-import io.github.gleidsonmt.todo.model.ToDoTask;
 import io.github.gleidsonmt.todo.model.recurrence.Recurrence;
 import io.github.gleidsonmt.todo.utils.StringUtils;
 import io.github.gleidsonmt.todo.view.panel.input.menu.input_menu_items.DateUtils;
@@ -14,7 +10,6 @@ import io.github.gleidsonmt.todo.view.panel.items.TaskItem;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.scene.layout.FlowPane;
 
 import java.time.LocalDate;

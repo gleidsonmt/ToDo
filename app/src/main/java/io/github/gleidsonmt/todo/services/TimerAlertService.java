@@ -2,10 +2,8 @@
 
 package io.github.gleidsonmt.todo.services;
 
-import io.github.gleidsonmt.todo.global.Global;
-import io.github.gleidsonmt.todo.global.TaskPresenter;
+import io.github.gleidsonmt.todo.bd.dao.DaoTask;
 import io.github.gleidsonmt.todo.model.ToDoTask;
-import io.github.gleidsonmt.todo.model.ToDoTaskOld;
 import javafx.collections.ObservableList;
 import javafx.concurrent.ScheduledService;
 import javafx.concurrent.Task;
@@ -18,11 +16,11 @@ import javafx.util.Duration;
  */
 public class TimerAlertService extends ScheduledService<ObservableList<ToDoTask>> {
 
-    private final TaskPresenter presenter;
+    private final DaoTask presenter;
 
     public TimerAlertService() {
         setPeriod(Duration.seconds(60));
-        presenter = (TaskPresenter) Global.get(ToDoTask.class);
+        presenter = new DaoTask();
     }
 
     @Override

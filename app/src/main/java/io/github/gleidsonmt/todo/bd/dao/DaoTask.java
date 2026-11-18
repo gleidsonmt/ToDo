@@ -80,4 +80,9 @@ public final class DaoTask extends AbstractDao<ToDoTask> {
     public Task<ObservableList<ToDoTask>> fetch(long limit, long offset, String where) {
         return fetch(FXCollections.observableArrayList(), limit, offset, where);
     }
+
+    public Task<ObservableList<ToDoTask>> selectAllBefore() {
+        return fetchWhere(FXCollections.observableArrayList(), "WHERE completed = 0 AND DATE(remind) <= CURRENT_DATE AND TIME(remind) <= CURRENT_TIME");
+//        select * from task WHERE DATE(remind) <= CURRENT_DATE AND TIME(remind) <= CURRENT_TIME;
+    }
 }

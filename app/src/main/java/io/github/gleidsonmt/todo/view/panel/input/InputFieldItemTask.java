@@ -5,8 +5,6 @@ package io.github.gleidsonmt.todo.view.panel.input;
 
 import io.github.gleidsonmt.glad.controls.icon.Icon;
 import io.github.gleidsonmt.todo.bd.dao.DaoList;
-import io.github.gleidsonmt.todo.global.Global;
-import io.github.gleidsonmt.todo.global.Presenter;
 import io.github.gleidsonmt.todo.model.List;
 import io.github.gleidsonmt.todo.view.panel.input.menu.input_menu_items.CustomContextMenu;
 import javafx.collections.FXCollections;

@@ -26,7 +26,6 @@ import java.util.prefs.Preferences;
  */
 public class Global {
 
-    private static io.github.gleidsonmt.todo.global.Repository repository;
     private static Preferences preferences;
 
     public static HostServices hostServices;
@@ -101,18 +100,6 @@ public class Global {
         }
     }
 
-    @ApiStatus.Experimental
-    @Deprecated(forRemoval = true)
-    private static Repository getRepository() {
-        if (repository == null) {
-            repository = new Repository();
-            System.getProperties().put("repository", repository);
-            return repository;
-        } else
-            return repository;
-    }
 
-    public static <T extends DTO> Presenter<T> get(Class<T> model) {
-        return getRepository().of(model);
-    }
+
 }
