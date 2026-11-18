@@ -28,9 +28,6 @@ public class RecurrenceUtils {
         clone.setCompleted(false);
         var recurrence = task.getRecurrence();
 
-        task.getDueDate();
-        task.getRemind();
-
         var adjustedGap = adjustGap(recurrence, task.getDueDate());
         clone.setDueDate(adjustedGap);
 //        clone.setRecurrence(recurrence);
