@@ -17,9 +17,10 @@ public interface TaskMapper extends GenericMapper<TaskViewModel, ToDoTask> {
 
     TaskMapper INSTANCE = Mappers.getMapper(TaskMapper.class);
 
-    @Override
-    @Mapping(target = "recurrence", ignore = true)
-    TaskViewModel toViewModel(ToDoTask dto, @MappingTarget TaskViewModel viewModel);
+    //    @Override
+//    @Mapping(target = "recurrence", ignore = true)
+//    TaskViewModel toViewModel(ToDoTask dto, @MappingTarget TaskViewModel viewModel);
+
 
     // Ignora a propriedade "senha" ao mapear para o ViewModel
     @Mapping(target = "recurrence", ignore = true)

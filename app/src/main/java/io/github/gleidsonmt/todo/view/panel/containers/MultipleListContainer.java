@@ -78,7 +78,7 @@ public class MultipleListContainer extends ListContainer {
 
             for (List list : task.getValue()) {
                 if (!list.fixed() || list.name().equals("drawer.list.tasks")) {
-                    ListViewModel viewModel = ListMapper.INSTANCE.toViewModel(list, new ListViewModel());
+                    ListViewModel viewModel = ListMapper.INSTANCE.toViewModel(list);
                     var item = createItem(viewModel);
 
                     item.setList(
@@ -101,7 +101,7 @@ public class MultipleListContainer extends ListContainer {
 
         ts.addEventHandler(WorkerStateEvent.WORKER_STATE_SUCCEEDED, _ -> {
 
-            ts.getValue().forEach(el -> data.add(TaskMapper.INSTANCE.toViewModel(el, new TaskViewModel())));
+            ts.getValue().forEach(el -> data.add(TaskMapper.INSTANCE.toViewModel(el)));
 
             new Thread(task).start();
         });

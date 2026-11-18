@@ -264,7 +264,7 @@ public class SideNav extends VBox {
     }
 
     private void createItem(List list) {
-        createItem(ListMapper.INSTANCE.toViewModel(list, new ListViewModel()));
+        createItem(ListMapper.INSTANCE.toViewModel(list));
     }
 
     private DrawerItem createDrawerItem(ListViewModel viewModel) {

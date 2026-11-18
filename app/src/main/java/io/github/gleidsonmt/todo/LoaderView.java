@@ -1,9 +1,6 @@
-
-
 package io.github.gleidsonmt.todo;
 
 import com.dustinredmond.fxtrayicon.FXTrayIcon;
-import io.github.gleidsonmt.glad.base.Layout;
 import io.github.gleidsonmt.glad.base.Root;
 import io.github.gleidsonmt.glad.base.dialog.alert.AlertType;
 import io.github.gleidsonmt.glad.controls.button.Button;
@@ -43,11 +40,6 @@ public class LoaderView extends StackPane {
         circleLoader.legendProperty().bind(setup.messageProperty());
 
         addEventHandler(LoginEvent.LOGIN, _ -> {
-            Platform.runLater(() -> {
-//                UserPresenter presenter = (UserPresenter) Global.get(Usernew.class);
-//                Root root = (Root) getScene().getRoot();
-//                root.setLayout(new MainView(presenter.get(1).get()));
-            });
 
             var stage = (Stage) getParent().getScene().getWindow();
             FXTrayIcon trayIcon = new FXTrayIcon(stage, Assets.getImage("logo_128.png"));
@@ -61,11 +53,9 @@ public class LoaderView extends StackPane {
             TimerAlertService timerAlertService = new TimerAlertService();
             Platform.runLater(timerAlertService::start);
 
-            timerAlertService.setOnSucceeded(e -> {
+            timerAlertService.setOnSucceeded(_ -> {
                 ObservableList<ToDoTask> tasks = timerAlertService.getValue();
-                tasks.forEach(task -> {
-                    trayIcon.showInfoMessage(task.name(), DateUtils.format(task.remind()));
-                });
+                tasks.forEach(task -> trayIcon.showInfoMessage(task.name(), DateUtils.format(task.remind())));
 
                 trayIcon.setTrayIconTooltip("JavaFx ToDo");
             });
@@ -77,10 +67,8 @@ public class LoaderView extends StackPane {
 
                 Hyperlink link = new Hyperlink("Get Information");
 
-                link.setOnAction(event -> {
-                    Global.openLink("https://github.com/gleidsonmt/ToDo");
-                });
-
+                link.setOnAction(_ -> Global.openLink("https://github.com/gleidsonmt/ToDo"));
+                root.block();
                 root.behavior()
                         .alert()
                         .title(e.getTitle()) // The main text of the alert
@@ -89,7 +77,6 @@ public class LoaderView extends StackPane {
                         )
                         .buttons(new Button("ok")) // These are actions
                         .type(AlertType.ERROR) // The type of alert (WARNING, INFO, SUCCESS, ERROR),
-                        .block()
                         // you can also use .type("error")// this works as well
                         .show();
             }

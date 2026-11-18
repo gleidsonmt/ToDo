@@ -11,6 +11,7 @@ import org.mapstruct.factory.Mappers;
  * Created on 27/09/2026
  */
 @Mapper(unmappedTargetPolicy = ReportingPolicy.ERROR)
+@SuppressWarnings("unused")
 public interface ListMapper extends GenericMapper<ListViewModel, List> {
 
     ListMapper INSTANCE = Mappers.getMapper(ListMapper.class);
@@ -20,7 +21,8 @@ public interface ListMapper extends GenericMapper<ListViewModel, List> {
 
     @Mapping(target = "icon", source = "icon", qualifiedByName = "toIcon")
     @Mapping(target = "type", source = "name", qualifiedByName = "toEnum")
-    ListViewModel toViewModel(List dto, @MappingTarget ListViewModel model);
+    @Override
+    ListViewModel toViewModel(List dto);
 
     @Named("toEnum")
     default ListType toEnum(String name) {

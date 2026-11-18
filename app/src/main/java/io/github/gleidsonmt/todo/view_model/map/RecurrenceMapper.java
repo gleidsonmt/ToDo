@@ -24,11 +24,6 @@ public interface RecurrenceMapper extends GenericMapper<RecurrenceViewModel, Rec
     @Mapping(target = "name", ignore = true)
     @Mapping(target = "daysOfWeek", source = "daysOfWeek", qualifiedByName = "toAll")
     @Override
-    RecurrenceViewModel toViewModel(Recurrence dto, @MappingTarget RecurrenceViewModel model);
-
-    @Mapping(target = "name", ignore = true)
-    @Mapping(target = "daysOfWeek", source = "daysOfWeek", qualifiedByName = "toAll")
-    @Override
     RecurrenceViewModel toViewModel(Recurrence dto);
 
     @Named("toAll")
