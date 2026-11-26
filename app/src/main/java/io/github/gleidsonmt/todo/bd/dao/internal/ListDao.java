@@ -36,5 +36,5 @@ public interface ListDao<T extends DTO> {
      * @param model The model with the foreign key.
      * @return The model.
      */
-    ObservableList<T> fetchByModel(Model model);
+    ObservableList<T> fetchByModel(T model);
 }

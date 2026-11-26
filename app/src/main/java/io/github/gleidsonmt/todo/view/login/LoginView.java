@@ -3,6 +3,7 @@
 package io.github.gleidsonmt.todo.view.login;
 
 import io.github.gleidsonmt.glad.controls.icon.Icon;
+import io.github.gleidsonmt.todo.utils.I18n;
 import io.github.gleidsonmt.todo.view.login.signup.SignupView;
 import javafx.geometry.Insets;
 import javafx.scene.layout.GridPane;
@@ -34,12 +35,13 @@ public class LoginView extends StackPane {
 
         getChildren().add(body);
         body.setPadding(new Insets(20));
-        this.header = new Header(Icon.VPN_KEY_FILLED, "Log In", "Glad to see you again, Login to your account bellow.");
+        this.header = new Header(Icon.VPN_KEY_FILLED, I18n.get("login.title"), I18n.get("login.subtitle"));
         body.getChildren().add(this.header);
 
         footer = new Footer("Log In", needsFooter);
-        footer.setLinkText("Sign Up");
-        footer.setInfoText("Don't have an account?");
+        footer.setLinkText(I18n.get("login.footer.linkText"));
+        footer.setInfoText(I18n.get("login.footer.infoText"));
+
         body.getChildren().add(this.footer);
 
         form = createForm();

@@ -10,6 +10,7 @@
 package io.github.gleidsonmt.todo.view_model;
 
 import io.github.gleidsonmt.todo.bd.dao.DaoUser;
+import io.github.gleidsonmt.todo.model.User;
 import io.github.gleidsonmt.todo.utils.Assets;
 import io.github.gleidsonmt.todo.view_model.map.UserMapper;
 import javafx.beans.property.BooleanProperty;
@@ -36,13 +37,16 @@ public class UserViewModel extends ViewModel {
     private final BooleanProperty logged = new SimpleBooleanProperty(this, "logged");
 
     public void update() {
-        dao.update(converter.toDTO(this));
+        dao.update(convert());
     }
 
     public boolean save() {
-        var converted = converter.toDTO(this);
-        this.setId(dao.store(converted));
+        this.setId(dao.store(convert()));
         return this.id.get() != 0;
+    }
+
+    public User convert() {
+        return this.converter.toDTO(this);
     }
 
     public final String getUsername() {

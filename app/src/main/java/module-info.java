@@ -59,8 +59,6 @@ module io.github.gleidsonmt.todo {
     exports io.github.gleidsonmt.todo.view.panel.containers.sections;
     opens io.github.gleidsonmt.todo.model.recurrence to javafx.base;
     exports io.github.gleidsonmt.todo.view_model.converter;
-    exports io.github.gleidsonmt.todo.bd.mysql;
-    opens io.github.gleidsonmt.todo.bd.mysql to java.sql, javafx.fxml, javafx.graphics;
     exports io.github.gleidsonmt.todo.bd;
     opens io.github.gleidsonmt.todo.bd to java.sql, javafx.fxml, javafx.graphics;
     opens io.github.gleidsonmt.todo.view_model to javafx.base;
@@ -71,7 +69,6 @@ module io.github.gleidsonmt.todo {
     exports io.github.gleidsonmt.todo.view.aside;
     exports io.github.gleidsonmt.todo.view.aside.sections;
     exports io.github.gleidsonmt.todo.view.aside.labels;
-    //    java.lang.reflect.InaccessibleObjectException: Unable to make private void io.github.gleidsonmt.todo.LoginFlowTest.start(javafx.stage.Stage) accessible: module io.github.gleidsonmt.todo does not "opens io.github.gleidsonmt.todo" to module org.testfx.junit5
 
 
 }

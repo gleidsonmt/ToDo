@@ -1,6 +1,7 @@
 package io.github.gleidsonmt.todo.view_model;
 
 import io.github.gleidsonmt.todo.bd.dao.DaoList;
+import io.github.gleidsonmt.todo.model.List;
 import io.github.gleidsonmt.todo.model.ListType;
 import io.github.gleidsonmt.todo.view_model.map.ListMapper;
 import javafx.beans.property.*;
@@ -40,13 +41,15 @@ public class ListViewModel extends ViewModel {
     }
 
     public void delete() {
-        var item = converter.toDTO(this);
-        dao.delete(item);
+        dao.delete(convert());
     }
 
     public void update() {
-        var item = converter.toDTO(this);
-        dao.update(item);
+        dao.update(convert());
+    }
+
+    public List convert() {
+        return converter.toDTO(this);
     }
 
     public ListType getType() {

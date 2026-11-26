@@ -1,17 +1,8 @@
 package io.github.gleidsonmt.todo.view.panel.input.menu.input_menu_items;
 
-import io.github.gleidsonmt.todo.model.List;
-import io.github.gleidsonmt.todo.model.RecurrenceViewModel;
-import io.github.gleidsonmt.todo.utils.I18n;
-import io.github.gleidsonmt.todo.utils.IconUtils;
-import io.github.gleidsonmt.todo.utils.StringUtils;
 import io.github.gleidsonmt.todo.view.panel.input.InputFieldItem;
-import javafx.application.Platform;
 import javafx.geometry.Side;
 import javafx.scene.control.ContextMenu;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 /**
  * @author Gleidson Neves da Silveira | <a href="mailto:gleidisonmt@gmail.com">gleidisonmt@gmail.com</a> <br>

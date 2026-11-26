@@ -1,14 +1,11 @@
 package io.github.gleidsonmt.todo.utils;
 
-import io.github.gleidsonmt.todo.model.RecurrenceType;
-import io.github.gleidsonmt.todo.model.RecurrenceViewModel;
 import io.github.gleidsonmt.todo.model.recurrence.Recurrence;
 import io.github.gleidsonmt.todo.view_model.TaskViewModel;
 import io.github.gleidsonmt.todo.view_model.map.TaskMapper;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.Set;
 
 /**

@@ -116,7 +116,9 @@ public class TaskItem extends GridToggle {
             } else {
                 this.text.getStyleClass().remove("strike");
             }
+
             fireEvent(TaskChangeEvent.COMPLETE);
+
 //            this.viewModel.duplicate();
             if (getViewModel().isCompleted() && getViewModel().getRecurrence() != null) {
                 System.out.println("this.getParent() = " + this.getParent());
@@ -124,8 +126,13 @@ public class TaskItem extends GridToggle {
                 TaskViewModel temp = RecurrenceUtils.converge(getViewModel());
                 if (this.getParent().getParent() instanceof ListContainer section) {
                     section.getData().addAll(temp);
+                    System.out.println("temp = " + temp);
+                    fireEvent(TaskChangeEvent.ADD, temp);
+
                 }
             }
+
+
         });
 
         this.text.getStyleClass().add(completedProperty().get() ? "strike" : "");
@@ -148,7 +155,11 @@ public class TaskItem extends GridToggle {
     }
 
     private void fireEvent(EventType<TaskChangeEvent> type) {
-        Global.fireEvent(this, new TaskChangeEvent(type, this.getViewModel() ) );
+       fireEvent( type, this.getViewModel() );
+    }
+
+    private void fireEvent(EventType<TaskChangeEvent> type, TaskViewModel viewModel) {
+        Global.fireEvent(this, new TaskChangeEvent(type, viewModel) );
     }
 
     private boolean inScene() {

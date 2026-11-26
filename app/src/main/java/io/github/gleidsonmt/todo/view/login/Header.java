@@ -12,6 +12,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
 import javafx.scene.text.TextFlow;
 
 /**
@@ -49,18 +50,13 @@ public class Header extends GridPane {
         Text info = new Text(_text);
         info.getStyleClass().addAll("text-18", "custom-text");
         TextFlow textFlow = new TextFlow(info);
+        textFlow.setTextAlignment(TextAlignment.LEFT);
 
         Separator separator = new Separator();
         separator.setOrientation(Orientation.HORIZONTAL);
         VBox.setMargin(separator, new Insets(10, 0, 10, 0));
 
         title.getChildren().addAll(keyButton, text, textFlow, separator);
-
-        // for (int i = 0; i < 2; i++) {
-        // ColumnConstraints col = new ColumnConstraints();
-        // col.setPercentWidth(50);
-        // title.getColumnConstraints().add(col);
-        // }
 
         GridPane.setColumnIndex(keyButton, 0);
         GridPane.setColumnIndex(text, 1);

@@ -3,12 +3,10 @@
 package io.github.gleidsonmt.todo.view.panel.input;
 
 import io.github.gleidsonmt.todo.model.List;
-import io.github.gleidsonmt.todo.model.RecurrenceViewModel;
+import io.github.gleidsonmt.todo.view_model.RecurrenceViewModel;
 import io.github.gleidsonmt.todo.model.recurrence.RecurrenceType;
-import io.github.gleidsonmt.todo.utils.StringUtils;
 import io.github.gleidsonmt.todo.view.panel.input.menu.input_menu_items.DateUtils;
 import javafx.css.PseudoClass;
-import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.layout.HBox;
 

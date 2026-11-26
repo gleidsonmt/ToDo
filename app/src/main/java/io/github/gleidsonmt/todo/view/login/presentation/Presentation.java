@@ -1,13 +1,8 @@
-
-
 package io.github.gleidsonmt.todo.view.login.presentation;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 import io.github.gleidsonmt.todo.utils.I18n;
 import javafx.scene.layout.*;
@@ -16,7 +11,6 @@ import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.Constructor;
 import org.yaml.snakeyaml.inspector.TagInspector;
-
 import io.github.gleidsonmt.todo.App;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -122,21 +116,15 @@ public class Presentation extends StackPane {
 
         Platform.runLater(() -> {
 
-            try {
 
-                timeline.getKeyFrames().addAll(new KeyFrame(Duration.ZERO, new KeyValue(colorAdjust.hueProperty(), -1)),
-                        new KeyFrame(Duration.seconds(10), new KeyValue(colorAdjust.hueProperty(), 0.1)),
-                        new KeyFrame(Duration.seconds(20), new KeyValue(colorAdjust.hueProperty(), 0.5)),
-                        new KeyFrame(Duration.seconds(30), new KeyValue(colorAdjust.hueProperty(), 0.75)));
+            timeline.getKeyFrames().addAll(new KeyFrame(Duration.ZERO, new KeyValue(colorAdjust.hueProperty(), -1)),
+                    new KeyFrame(Duration.seconds(10), new KeyValue(colorAdjust.hueProperty(), 0.1)),
+                    new KeyFrame(Duration.seconds(20), new KeyValue(colorAdjust.hueProperty(), 0.5)),
+                    new KeyFrame(Duration.seconds(30), new KeyValue(colorAdjust.hueProperty(), 0.75)));
 
-                parseYaml().forEach(info -> {
-                    createAnimations(timeline, info);
-                });
-                // time = 0;
+            parseYaml().forEach(info -> createAnimations(timeline, info));
+            // time = 0;
 
-            } catch (IOException e) {
-                // TODO Auto-generated catch block
-            }
 
             timeline.setCycleCount(Timeline.INDEFINITE);
 //             timeline.setAutoReverse(true);
@@ -162,18 +150,36 @@ public class Presentation extends StackPane {
         time += 5000;
     }
 
-    public List<InfoContent> parseYaml() throws IOException {
+    public List<InfoContent> parseYaml() {
         var loaderoptions = new LoaderOptions();
         TagInspector taginspector = tag -> tag.getClassName().equals(InfoContent.class.getName());
         loaderoptions.setTagInspector(taginspector);
 
         Yaml yaml = new Yaml(new Constructor(InfoContent.class, loaderoptions));
-        InputStream inputStream = App.class.getResourceAsStream("yaml/home_" + I18n.getLocale().toString() + ".yml");
+
+        var path = "yaml/home_" + I18n.getLocale().toString().toLowerCase() + ".yml";
+        var fix = "yaml/home_en.yml";
 
         List<InfoContent> members = new ArrayList<>();
-        var load = yaml.loadAll(inputStream);
-        while (load.iterator().hasNext()) {
-            members.add((InfoContent) load.iterator().next());
+
+        InputStream inputStream = App.class.getResourceAsStream(path);
+
+        if (inputStream == null) {
+            System.out.println("Locale " + I18n.getLocale() + " didn't found. Using fallback instead.");
+            inputStream = getClass().getResourceAsStream(fix);
+        }
+
+        if (inputStream == null) {
+            throw new IllegalStateException("File for default locale didn't found at: " + fix);
+        }
+
+        try (InputStream streamParaLer = inputStream) {
+            var load = yaml.loadAll(streamParaLer);
+            while (load.iterator().hasNext()) {
+                members.add((InfoContent) load.iterator().next());
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Error on parsing YAML file", e);
         }
         return members;
     }

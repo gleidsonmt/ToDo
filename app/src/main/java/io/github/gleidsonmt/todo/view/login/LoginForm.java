@@ -10,6 +10,7 @@ import io.github.gleidsonmt.glad.controls.text_box.TextBox;
 import io.github.gleidsonmt.todo.bd.dao.DaoUser;
 import io.github.gleidsonmt.todo.events.LoginEvent;
 import io.github.gleidsonmt.todo.model.User;
+import io.github.gleidsonmt.todo.utils.I18n;
 import io.github.gleidsonmt.todo.view_model.UserViewModel;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.BooleanProperty;
@@ -46,28 +47,27 @@ public class LoginForm extends AbstractForm<UserViewModel> {
 
     private void createNameFieldSection() {
         nameField.setActionable(true);
-        nameField.getEditor().setPromptText("Your username");
-        nameField.setLabel("Username");
+        nameField.getEditor().setPromptText(I18n.get("login.form.nameField.promptText"));
+        nameField.setLabel(I18n.get("login.form.nameField.label"));
         nameField.setIcon(new SVGIcon(Icon.ACCOUNT));
 
         BooleanProperty wrongName = new SimpleBooleanProperty(false);
 
         BooleanBinding greaterThan = nameField.getEditor().lengthProperty().greaterThan(4);
-        nameField.setErrorText("Username must be at least 4 characters long.");
-        greaterThan.addListener((_, _, val) -> nameField.setErrorText(!val ? "Username must be at least 4 characters long." : "Please provide a correct username."));
+        nameField.setErrorText(I18n.get("login.form.error.username.characters"));
+        greaterThan.addListener((_, _, val) -> nameField.setErrorText(!val ? I18n.get("login.form.error.username.characters") : I18n.get("login.form.error.username.correct.username")));
 
         nameField.focusWithinProperty().addListener((_, _, val) -> wrongName.set(!val && findUser(nameField.getText()).isEmpty()));
         nameField.validProperty().bind(greaterThan.and(wrongName.not()));
 
         addField(nameField, 0, 0);
-
     }
 
     private void createPasswordSection() {
         BooleanProperty wrongPassword = new SimpleBooleanProperty(false);
 
-        passwordField.getEditor().setPromptText("Your password");
-        passwordField.setLabel("Password");
+        passwordField.getEditor().setPromptText(I18n.get("login.form.passwordField.promptText"));
+        passwordField.setLabel(I18n.get("login.form.passwordField.label"));
         passwordField.setIcon(new SVGIcon(Icon.LOCK));
 
         BooleanBinding greaterThan = passwordField.getEditor().lengthProperty().greaterThan(4);
@@ -75,7 +75,8 @@ public class LoginForm extends AbstractForm<UserViewModel> {
 
         passwordField.validProperty().bind(greaterThan.and(wrongPassword.not()));
         passwordField.setErrorText("At least 4 characters long.");
-        greaterThan.addListener((_, _, val) -> passwordField.setErrorText(!val ? "At least 4 characters long." : "Incorrect password."));
+        passwordField.setErrorText(I18n.get("login.form.error.password.characters"));
+        greaterThan.addListener((_, _, val) -> passwordField.setErrorText(!val ? I18n.get("login.form.error.password.characters") : I18n.get("login.form.error.password.correct.password") ));
         passwordField.focusWithinProperty().addListener((_, _, val) -> wrongPassword.set(!val && greaterThan.get() && verifyPassword()));
 
         addField(passwordField, 0, 1);

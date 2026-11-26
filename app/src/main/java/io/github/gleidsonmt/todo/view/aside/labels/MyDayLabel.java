@@ -19,7 +19,6 @@ public class MyDayLabel extends CustomLabel<Boolean> {
 //            setValue(getValue() != null);
             if (getValue() != null) setValue(!getValue());
             else setValue(true);
-            System.out.println("value = " + value);
         });
 
 

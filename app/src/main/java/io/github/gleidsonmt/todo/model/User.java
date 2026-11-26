@@ -1,4 +1,5 @@
 package io.github.gleidsonmt.todo.model;
+
 import org.jspecify.annotations.NonNull;
 
 import java.util.Arrays;

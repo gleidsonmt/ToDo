@@ -1,10 +1,7 @@
-
-
 package io.github.gleidsonmt.todo.bd.dao.internal;
 
 import io.github.gleidsonmt.todo.bd.sqlite.SQLiteConnection;
 import io.github.gleidsonmt.todo.model.DTO;
-import io.github.gleidsonmt.todo.model.Model;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
@@ -215,10 +212,10 @@ public abstract class AbstractDao<T extends DTO> implements Dao<T>, ListDao<T> {
      */
     @SuppressWarnings("null")
     @ApiStatus.Internal
-    public T getByModel(Model model) {
+    public T getByModel(T model) {
         connect();
         ResultSet result = executeQuery("select * from " + getTable() + " where "
-                                        + model.getClass().getSimpleName().toLowerCase() + "_id = " + model.getId() + ";");
+                                        + model.getClass().getSimpleName().toLowerCase() + "_id = " + model.id() + ";");
         try {
             if (result.first()) {
                 return createElement(result);
@@ -439,10 +436,10 @@ public abstract class AbstractDao<T extends DTO> implements Dao<T>, ListDao<T> {
 
     @ApiStatus.Experimental
     @Override
-    public ObservableList<T> fetchByModel(@NotNull Model model) {
+    public ObservableList<T> fetchByModel(@NotNull T model) {
         connect();
         ResultSet result = executeQuery("select * from " + getTable() + " where "
-                                        + model.getClass().getSimpleName().toLowerCase() + "_id = " + model.getId() + ";");
+                                        + model.getClass().getSimpleName().toLowerCase() + "_id = " + model.id() + ";");
         ObservableList<T> items = FXCollections.observableArrayList();
         try {
             while (result.next()) {

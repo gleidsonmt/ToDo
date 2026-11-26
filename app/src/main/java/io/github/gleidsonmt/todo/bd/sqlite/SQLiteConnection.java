@@ -25,8 +25,9 @@ public enum SQLiteConnection {
     INSTANCE;
 
     // URL com parâmetro que ativa Foreign Keys automaticamente em toda nova conexão
-    private static final String DB_URL = "jdbc:sqlite:todo.db?foreign_keys=on";
-    private static final String DB_FILE_PATH = "todo.db";
+    private static final String DB_FILE_PATH = System.getenv("APPDATA") + File.separator + "todo.db";
+    private static final String DB_URL =  "jdbc:sqlite:" + DB_FILE_PATH + "?foreign_keys=on";
+//    private static final String DB_URL =  "jdbc:sqlite:todo.db?foreign_keys=on";
 
     private Connection connection;
     private Statement statement;
@@ -38,18 +39,14 @@ public enum SQLiteConnection {
     }
 
     public void connect() throws SQLException {
-        File dbFile = new File(DB_FILE_PATH);
+        File dbFile = new File( DB_FILE_PATH);
 
         boolean isFirstRun = !dbFile.exists();
 
         connection = DriverManager.getConnection(DB_URL);
 
-//        try (Statement st = connection.createStatement()) {
-//            st.execute("PRAGMA foreign_keys = ON");
-//        }
-
         if (isFirstRun) {
-            System.out.println("Banco de dados não encontrado. Iniciando configuração inicial...");
+            System.out.println("Database not found. Creating one...");
             createDatabase(connection);
         }
     }

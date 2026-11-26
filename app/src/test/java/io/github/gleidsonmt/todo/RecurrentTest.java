@@ -1,8 +1,6 @@
 package io.github.gleidsonmt.todo;
 
-import io.github.gleidsonmt.todo.model.DTO;
-import io.github.gleidsonmt.todo.model.RecurrenceViewModel;
-import io.github.gleidsonmt.todo.model.recurrence.Recurrence;
+import io.github.gleidsonmt.todo.view_model.RecurrenceViewModel;
 import io.github.gleidsonmt.todo.model.recurrence.RecurrenceType;
 import io.github.gleidsonmt.todo.view_model.map.RecurrenceMapper;
 import org.junit.jupiter.api.Test;

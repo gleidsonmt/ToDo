@@ -819,10 +819,6 @@ Panel {
     -fx-cursor: hand;
 }
 
-TextFlow {
-    -fx-text-alignment: center;
-}
-
 InputFieldOptions:small {
     -fx-spacing: 5px;
     -fx-border-width: 2px 0px 0px 0px;

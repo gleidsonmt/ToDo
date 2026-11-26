@@ -75,14 +75,14 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        Platform.setImplicitExit(true); // mudar para falso quando nao estiver em modo desenvolviemnto
+        Platform.setImplicitExit(false); // mudar para falso quando nao estiver em modo desenvolviemnto
         I18n.setLocale(Locale.of("pt", "BR"));
-//        I18n.setLocale(Locale.of("en", "US));
+//        I18n.setLocale(Locale.of("en"));
         Preferences prefs = Preferences.userNodeForPackage(App.class);
         double width = prefs.getDouble(WIDTH_KEY, DEFAULT_WIDTH);
         double height = prefs.getDouble(HEIGHT_KEY, DEFAULT_HEIGHT);
 
-        LoaderView loaderView = new LoaderView();
+        LoaderView loaderView = new LoaderView(Launch.mode);
         Root root = new Root(loaderView);
 
         root.contentProperty().addListener(new ChangeListener<Node>() {
@@ -109,7 +109,7 @@ public class App extends Application {
             prefs.putBoolean("MAXIMIZED", stage.isMaximized());
         });
 
-//        stage.setMaximized(prefs.getBoolean("MAXIMIZED", false));
+        stage.setMaximized(prefs.getBoolean("MAXIMIZED", false));
         stage.setFullScreen(false);
 
         stage.setMinWidth(400);

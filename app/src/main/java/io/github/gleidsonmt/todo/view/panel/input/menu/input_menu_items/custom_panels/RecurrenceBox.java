@@ -2,7 +2,7 @@
 
 package io.github.gleidsonmt.todo.view.panel.input.menu.input_menu_items.custom_panels;
 
-import io.github.gleidsonmt.todo.model.RecurrenceViewModel;
+import io.github.gleidsonmt.todo.view_model.RecurrenceViewModel;
 import io.github.gleidsonmt.todo.model.recurrence.*;
 import io.github.gleidsonmt.todo.utils.I18n;
 import io.github.gleidsonmt.todo.view.panel.input.menu.input_menu_items.DateUtils;

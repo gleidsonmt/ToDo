@@ -2,21 +2,34 @@
 
 package io.github.gleidsonmt.todo.bd;
 
+import io.github.gleidsonmt.glad.Launch;
+import io.github.gleidsonmt.glad.Resources;
 import io.github.gleidsonmt.glad.base.Root;
+import io.github.gleidsonmt.todo.App;
+import io.github.gleidsonmt.todo.Launcher;
 import io.github.gleidsonmt.todo.bd.dao.DaoUser;
 import io.github.gleidsonmt.todo.bd.sqlite.SQLiteConnection;
 import io.github.gleidsonmt.todo.events.DialogEvent;
 import io.github.gleidsonmt.todo.events.LoginEvent;
 import io.github.gleidsonmt.todo.global.Global;
 import io.github.gleidsonmt.todo.model.User;
+import io.github.gleidsonmt.todo.utils.I18n;
+import io.github.gleidsonmt.todo.view.login.presentation.InfoContent;
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.event.Event;
 import javafx.scene.Node;
+import org.yaml.snakeyaml.LoaderOptions;
+import org.yaml.snakeyaml.Yaml;
+import org.yaml.snakeyaml.constructor.Constructor;
+import org.yaml.snakeyaml.inspector.TagInspector;
 
 import java.io.*;
+import java.nio.file.Paths;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
@@ -35,8 +48,23 @@ public class Setup {
         this.destiny = destiny;
     }
 
-    public User start() {
+    public User start(Launch.MODE mode) {
+
         CompletableFuture.supplyAsync(() -> {
+                    if (mode.equals(Launch.MODE.DEV)) {
+                        try {
+                            PrintStream out = new PrintStream(new FileOutputStream(System.getProperty("java.io.tmpdir") + "JavaFxToDolog.txt"), true);
+
+                            System.setOut(out);
+                            System.setErr(out);
+                            updateMessage("Log file created in " + System.getProperty("java.io.tmpdir"));
+
+                        } catch (FileNotFoundException e) {
+                            throw new RuntimeException(e);
+                        }
+                    }
+
+
                     try {
                         Logger.getGlobal().info("Starting Loader..");
                         SQLiteConnection database = SQLiteConnection.INSTANCE;
@@ -51,15 +79,6 @@ public class Setup {
                     if (Global.isRunningOnExecutable()) {
                         updateMessage("Criando arquivo de log..");
 
-                        PrintStream out;
-                        try {
-                            out = new PrintStream(new FileOutputStream("log.txt"));
-                        } catch (FileNotFoundException e) {
-                            throw new RuntimeException(e);
-                        }
-                        System.setOut(out);
-                        System.setErr(out);
-
                         updateMessage("Criando registro no windows..");
                         var install = Global.installWindowsRegister();
                         updateMessage("Registro no windows.. " + (install ? " [ OK ] " : " [ FAILED ]"));
@@ -69,6 +88,7 @@ public class Setup {
                     }
                     return null;
                 }).thenAccept(_ -> {
+
                     Platform.runLater(() -> {
                         DaoUser daoUser = new DaoUser();
                         Optional<User> optional = daoUser.findWhere("logged = 1");

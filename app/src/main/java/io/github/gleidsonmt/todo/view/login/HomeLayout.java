@@ -36,7 +36,6 @@ public class HomeLayout extends Container {
         getChildren().setAll(body);
         this.user = user;
         updateLayout();
-
     }
 
     public void setLeft(Node node) {
@@ -67,6 +66,7 @@ public class HomeLayout extends Container {
         // HBox.setHgrow(body.getChildren().get(2), Priority.ALWAYS);
         // }
         // }
+
         StackPane content = user == null ? new LoginView() : new SignupView();
         var presentation = new Presentation();
 

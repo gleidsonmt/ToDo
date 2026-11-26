@@ -1,7 +1,6 @@
-package io.github.gleidsonmt.todo.model;
+package io.github.gleidsonmt.todo.view_model;
 
 import io.github.gleidsonmt.todo.model.recurrence.RecurrenceType;
-import io.github.gleidsonmt.todo.view_model.ViewModel;
 import javafx.beans.property.*;
 
 import java.time.DayOfWeek;

@@ -1,6 +1,7 @@
 package io.github.gleidsonmt.todo;
 
 import com.dustinredmond.fxtrayicon.FXTrayIcon;
+import io.github.gleidsonmt.glad.Launch;
 import io.github.gleidsonmt.glad.base.Root;
 import io.github.gleidsonmt.glad.base.dialog.alert.AlertType;
 import io.github.gleidsonmt.glad.controls.button.Button;
@@ -15,6 +16,7 @@ import io.github.gleidsonmt.todo.services.TimerAlertService;
 import io.github.gleidsonmt.todo.utils.Assets;
 import io.github.gleidsonmt.todo.utils.I18n;
 import io.github.gleidsonmt.todo.view.panel.input.menu.input_menu_items.DateUtils;
+import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Hyperlink;
@@ -23,6 +25,8 @@ import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 
+import java.util.logging.Logger;
+
 /**
  *
  * @author Gleidson Neves da Silveira | <a href="mailto:gleidisonmt@gmail.com">gleidisonmt@gmail.com</a> <br>
@@ -30,17 +34,17 @@ import javafx.stage.Stage;
  */
 public class LoaderView extends StackPane {
 
-    public LoaderView() {
+    public LoaderView(Launch.MODE mode) {
         CircleLoader circleLoader = new Suspense3DCircle();
         getChildren().add(circleLoader);
 
         Setup setup = new Setup(this);
-        setup.start();
+        setup.start(mode);
 
         circleLoader.legendProperty().bind(setup.messageProperty());
 
         addEventHandler(LoginEvent.LOGIN, _ -> {
-
+            Logger.getGlobal().info("LoginEvent");
             var stage = (Stage) getParent().getScene().getWindow();
             FXTrayIcon trayIcon = new FXTrayIcon(stage, Assets.getImage("logo_128.png"));
             trayIcon.addExitItem(I18n.get("tray.exit"), _ -> {

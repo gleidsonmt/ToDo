@@ -1,6 +1,6 @@
 package io.github.gleidsonmt.todo.view_model.map;
 
-import io.github.gleidsonmt.todo.model.RecurrenceViewModel;
+import io.github.gleidsonmt.todo.view_model.RecurrenceViewModel;
 import io.github.gleidsonmt.todo.model.recurrence.Recurrence;
 import org.mapstruct.*;
 import org.mapstruct.factory.Mappers;

@@ -1,5 +1,3 @@
-
-
 package io.github.gleidsonmt.todo.model;
 
 /**
