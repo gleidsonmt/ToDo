@@ -2,6 +2,7 @@
 
 package io.github.gleidsonmt.todo.view.login;
 
+import io.github.gleidsonmt.glad.base.Root;
 import io.github.gleidsonmt.glad.controls.icon.Icon;
 import io.github.gleidsonmt.todo.utils.I18n;
 import io.github.gleidsonmt.todo.view.login.signup.SignupView;
@@ -9,6 +10,8 @@ import javafx.geometry.Insets;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
+
+import java.util.logging.Logger;
 
 /**
  * Description:
@@ -38,7 +41,7 @@ public class LoginView extends StackPane {
         this.header = new Header(Icon.VPN_KEY_FILLED, I18n.get("login.title"), I18n.get("login.subtitle"));
         body.getChildren().add(this.header);
 
-        footer = new Footer("Log In", needsFooter);
+        footer = new Footer( I18n.get("login.title"), needsFooter);
         footer.setLinkText(I18n.get("login.footer.linkText"));
         footer.setInfoText(I18n.get("login.footer.infoText"));
 
@@ -46,7 +49,17 @@ public class LoginView extends StackPane {
 
         form = createForm();
 
-        footer.setLinkAction(_ -> ((HomeLayout) getScene().lookup("#home-layout")).setLeft(new SignupView()));
+        footer.setLinkAction(_ -> {
+            var homeLayout =  (HomeLayout) getScene().lookup("#home-layout");
+//            if (homeLayout == null) {
+//                Root rt = (Root) getScene().getRoot();
+//                var homeLayout = new HomeLayout(null);
+//                homeLayout.setLeft(new SignupView());
+//                rt.setContent(homeLayout);
+//            } else {
+                homeLayout.setLeft(new SignupView());
+//            }
+        });
 
         body.getChildren().add(form);
         GridPane.setMargin(form, new Insets(10));

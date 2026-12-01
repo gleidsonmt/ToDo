@@ -35,10 +35,12 @@ import java.util.logging.Logger;
 public class LoaderView extends StackPane {
 
     public LoaderView(Launch.MODE mode) {
+//        System.out.println("Launcher.modd3= " + Launcher.mode);
         CircleLoader circleLoader = new Suspense3DCircle();
         getChildren().add(circleLoader);
 
         Setup setup = new Setup(this);
+//        System.out.println("Launcher.modd4= " + Launcher.mode);
         setup.start(mode);
 
         circleLoader.legendProperty().bind(setup.messageProperty());

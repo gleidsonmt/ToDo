@@ -47,6 +47,8 @@ public class App extends Application {
     private static final double DEFAULT_WIDTH = 1200;
     private static final double DEFAULT_HEIGHT = 728;
 
+    private LoaderView loaderView;
+
     @Override
     public void init() throws Exception {
         ConsoleHandler handler = new ConsoleHandler();
@@ -63,6 +65,9 @@ public class App extends Application {
             Logger.getGlobal().setLevel(Level.ALL);
             handler.setLevel(Level.ALL);
         }
+
+        loaderView = new LoaderView(Launch.mode);
+
     }
 
     @Override
@@ -82,7 +87,6 @@ public class App extends Application {
         double width = prefs.getDouble(WIDTH_KEY, DEFAULT_WIDTH);
         double height = prefs.getDouble(HEIGHT_KEY, DEFAULT_HEIGHT);
 
-        LoaderView loaderView = new LoaderView(Launch.mode);
         Root root = new Root(loaderView);
 
         root.contentProperty().addListener(new ChangeListener<Node>() {
@@ -122,14 +126,17 @@ public class App extends Application {
         stage.setTitle("JavaFx ToDo");
 
         List<String> args = getParameters().getRaw();
+//        System.out.println(" = " + System.getProperty("java.io.tmpdir"));
+
+        System.out.println("last " + Launcher.mode);
 
         if (args.contains("--background")) {
             // Não faz nada, o app fica rodando só no tray
             System.out.println("Iniciado em segundo plano...");
+            System.out.println("System.getProperty(\"APP\") = " + System.getProperty("APP"));
         } else {
             stage.show(); // Abre a janela se o usuário clicou no ícone
         }
-
         HotTools.init(scene, Launcher.mode);
     }
 }

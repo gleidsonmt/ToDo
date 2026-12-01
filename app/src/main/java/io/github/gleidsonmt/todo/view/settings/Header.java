@@ -6,6 +6,7 @@ import io.github.gleidsonmt.glad.controls.avatar_crop.AvatarCrop;
 import io.github.gleidsonmt.glad.controls.icon.Icon;
 import io.github.gleidsonmt.todo.events.LoginEvent;
 import io.github.gleidsonmt.todo.utils.I18n;
+import io.github.gleidsonmt.todo.view.login.HomeLayout;
 import io.github.gleidsonmt.todo.view.login.LoginView;
 import io.github.gleidsonmt.todo.view_model.UserViewModel;
 import javafx.embed.swing.SwingFXUtils;
@@ -52,7 +53,7 @@ class Header extends GridPane {
 
         logout.setOnAction(_ -> {
             Root root = (Root) getScene().getRoot();
-            root.setContent(new LoginView());
+            root.setContent(new HomeLayout(null));
         });
 
 

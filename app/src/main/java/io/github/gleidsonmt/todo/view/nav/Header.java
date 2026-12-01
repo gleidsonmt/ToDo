@@ -8,6 +8,7 @@ import io.github.gleidsonmt.glad.controls.icon.Icon;
 import io.github.gleidsonmt.glad.controls.icon.SVGIcon;
 import io.github.gleidsonmt.todo.utils.Assets;
 import io.github.gleidsonmt.todo.utils.I18n;
+import io.github.gleidsonmt.todo.view.login.HomeLayout;
 import io.github.gleidsonmt.todo.view.login.LoginView;
 import io.github.gleidsonmt.todo.view.settings.SettingsView;
 import io.github.gleidsonmt.todo.view_model.UserViewModel;
@@ -145,7 +146,7 @@ public class Header extends GridPane {
              Root root = (Root) this.getScene().getRoot();
              user.setLogged(false);
              user.update();
-             root.setContent(new LoginView());
+             root.setContent(new HomeLayout(null));
 //             root.setContent(new SettingsView(user));
 //             root.setLayout(new SettingsView(user));
         });

@@ -54,6 +54,7 @@ public class Global {
         String regCommand = "reg " + (add ? "add" : "delete") + "\"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"JavaFx ToDo\" /t REG_SZ /d \"\\\""
                             + getPath() + "\\\" --background\" /f";
 
+
         try {
             ProcessBuilder pb = new ProcessBuilder("cmd", "/c", regCommand);
             Process pro = pb.start();

@@ -11,6 +11,7 @@ import io.github.gleidsonmt.glad.controls.icon.SVGIcon;
 import io.github.gleidsonmt.glad.controls.text_box.PasswordBox;
 import io.github.gleidsonmt.glad.controls.text_box.TextBox;
 import io.github.gleidsonmt.todo.events.LoginEvent;
+import io.github.gleidsonmt.todo.utils.I18n;
 import io.github.gleidsonmt.todo.utils.Mask;
 import io.github.gleidsonmt.todo.view.MainView;
 import io.github.gleidsonmt.todo.view_model.UserViewModel;
@@ -87,29 +88,28 @@ public class SignUpForm extends AbstractForm<UserViewModel> {
     }
 
     private void createNameSection() {
-        nameField.getEditor().setPromptText("Your perfil name");
+        nameField.getEditor().setPromptText(I18n.get("signup.form.perfilName.label"));
         nameField.setIcon(new SVGIcon(Icon.FACE));
-        nameField.setLabel("Perfil name");
+        nameField.setLabel(I18n.get("signup.form.perfilName.promptText"));
 //        var labelName = new Label("Perfil name");
 //        labelName.setLabelFor(nameField);
 //        addLabel(labelName, 0, 0);
         addField(nameField, 0, 0);
 
         nameField.validProperty().bind(nameField.getEditor().lengthProperty().greaterThan(3));
-        nameField.setErrorText("At least 4 characters long.");
+        nameField.setErrorText(I18n.get("signup.form.error.characters"));
 //        nameField.setMinHeight(50);
 
     }
 
     private void createEmailSection() {
-        emailField.getEditor().setPromptText("Your email");
+        emailField.getEditor().setPromptText(I18n.get("signup.form.email.promptText"));
         emailField.setIcon(new SVGIcon(Icon.MAIL));
         emailField.setLabel("Email");
 //        var labelName = new Label("Email");
 //        labelName.setLabelFor(emailField);
 
-        emailField.setErrorText("It needs to look like this example@email.com");
-        emailField.getEditor().setPromptText("Your email");
+        emailField.setErrorText(I18n.get("signup.form.email.error.wrong"));
 
 //        addLabel(labelName, 0, 2);
         addField(emailField, 0, 1);
@@ -126,13 +126,12 @@ public class SignUpForm extends AbstractForm<UserViewModel> {
 //        labelName.setLabelFor(emailField);
 
         passField.setIcon(new SVGIcon(Icon.VPN_KEY_FILLED));
-        passField.setErrorText("At least 4 characters");
-        passField.setLabel("Password");
+        passField.setErrorText(I18n.get("signup.form.password.characters"));
+        passField.setLabel(I18n.get("signup.form.password.label"));
 //        passField.getStyleClass().add("input-form");
-        passField.getEditor().setPromptText("Your password");
+        passField.getEditor().setPromptText(I18n.get("signup.form.password.promptText"));
         passField.setActionable(true);
 
-        passField.setErrorText("At least 4 characters");
         passField.validProperty().bind(passField.getEditor().lengthProperty().greaterThan(3));
 
 //        addLabel(labelName, 0, 4);

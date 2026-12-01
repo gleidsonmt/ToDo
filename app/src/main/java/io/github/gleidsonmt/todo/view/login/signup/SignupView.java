@@ -4,6 +4,7 @@ package io.github.gleidsonmt.todo.view.login.signup;
 
 import io.github.gleidsonmt.glad.controls.icon.Icon;
 import io.github.gleidsonmt.todo.global.Global;
+import io.github.gleidsonmt.todo.utils.I18n;
 import io.github.gleidsonmt.todo.view.login.Footer;
 import io.github.gleidsonmt.todo.view.login.Header;
 import io.github.gleidsonmt.todo.view.login.HomeLayout;
@@ -36,13 +37,13 @@ public class SignupView extends StackPane {
 
         getChildren().add(body);
         body.setPadding(new Insets(20));
-        this.header = new Header(Icon.APP_REGISTRATION, "Sign In",
-                "Enter your details below to create your perfil and get started.");
+        this.header = new Header(Icon.APP_REGISTRATION, I18n.get("signup.title"),
+                I18n.get("signup.subtitle"));
         body.getChildren().add(this.header);
         //
-        footer = new Footer("Sign In", needsFooter);
-        footer.setLinkText("Log In");
-        footer.setInfoText("Already have an account?");
+        footer = new Footer( I18n.get("signup.title"), needsFooter);
+        footer.setLinkText(I18n.get("signup.footer.linkText"));
+        footer.setInfoText(I18n.get("signup.footer.infoText"));
         body.getChildren().add(this.footer);
 
         footer.setLinkAction(e -> {

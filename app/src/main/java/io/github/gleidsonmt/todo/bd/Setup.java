@@ -49,8 +49,9 @@ public class Setup {
     }
 
     public User start(Launch.MODE mode) {
-
+//        System.out.println("Launcher.modd5= " + Launcher.mode);
         CompletableFuture.supplyAsync(() -> {
+                    System.out.println("Launcher.modd6= " + Launcher.mode);
                     if (mode.equals(Launch.MODE.DEV)) {
                         try {
                             PrintStream out = new PrintStream(new FileOutputStream(System.getProperty("java.io.tmpdir") + "JavaFxToDolog.txt"), true);
