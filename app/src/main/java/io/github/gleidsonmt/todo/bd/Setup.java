@@ -48,14 +48,13 @@ public class Setup {
         this.destiny = destiny;
     }
 
-    public User start(Launch.MODE mode) {
-//        System.out.println("Launcher.modd5= " + Launcher.mode);
+    public User start() {
+
         CompletableFuture.supplyAsync(() -> {
-                    System.out.println("Launcher.modd6= " + Launcher.mode);
-                    if (mode.equals(Launch.MODE.DEV)) {
+                    System.out.println("Launcher.mode = " + Launcher.mode);
+                    if (!Launcher.mode.equals(Launch.MODE.DEV)) {
                         try {
                             PrintStream out = new PrintStream(new FileOutputStream(System.getProperty("java.io.tmpdir") + "JavaFxToDolog.txt"), true);
-
                             System.setOut(out);
                             System.setErr(out);
                             updateMessage("Log file created in " + System.getProperty("java.io.tmpdir"));
@@ -64,7 +63,6 @@ public class Setup {
                             throw new RuntimeException(e);
                         }
                     }
-
 
                     try {
                         Logger.getGlobal().info("Starting Loader..");
@@ -75,9 +73,11 @@ public class Setup {
                     } catch (SQLException e) {
                         throw new RuntimeException(e);
                     }
+
                     return null;
                 }).thenApply(_ -> {
-                    if (Global.isRunningOnExecutable()) {
+                    System.out.println("Launcher.mode = " + Launcher.mode);
+                    if (!Launcher.mode.equals(Launch.MODE.DEV)) {
                         updateMessage("Criando arquivo de log..");
 
                         updateMessage("Criando registro no windows..");
@@ -88,8 +88,8 @@ public class Setup {
                         }
                     }
                     return null;
-                }).thenAccept(_ -> {
 
+                }).thenAccept(_ -> {
                     Platform.runLater(() -> {
                         DaoUser daoUser = new DaoUser();
                         Optional<User> optional = daoUser.findWhere("logged = 1");
@@ -101,7 +101,7 @@ public class Setup {
                     });
                 })
                 .exceptionally(e -> {
-                            fireError("Error!", "Error on setting app.", (Exception) e);
+                            fireError("Error!", "setting app.", (Exception) e);
                             throw new RuntimeException(e);
                         }
                 );
@@ -122,11 +122,8 @@ public class Setup {
 
     private void updateMessage(String msg) {
         Platform.runLater(() -> message.set(msg));
+        Logger.getGlobal().info(msg);
         System.out.println(msg);
-    }
-
-    private File getExecutable() {
-        return new File(new File(System.getProperty("user.dir")), "JavaFx ToDo.exe");
     }
 
     public StringProperty messageProperty() {

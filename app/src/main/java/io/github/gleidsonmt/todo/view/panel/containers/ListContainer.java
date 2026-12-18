@@ -2,6 +2,7 @@
 
 package io.github.gleidsonmt.todo.view.panel.containers;
 
+import io.github.gleidsonmt.todo.bd.dao.DaoTask;
 import io.github.gleidsonmt.todo.model.ToDoTask;
 import io.github.gleidsonmt.todo.model.recurrence.Recurrence;
 import io.github.gleidsonmt.todo.utils.RecurrenceUtils;
@@ -55,6 +56,9 @@ public abstract class ListContainer extends VBox {
     protected ListViewModel list;
     protected ToggleGroup group;
 
+    protected final DaoTask dao;
+
+
     /**
      * Constructor
      *
@@ -63,6 +67,8 @@ public abstract class ListContainer extends VBox {
     // public ListContainer(List list, ObservableList<ToDoTask> data) {
     public ListContainer(ListViewModel list) {
         this.list = list;
+        this.dao = new DaoTask();
+
         // this.data = data;
         this.group = new ToggleGroup();
         this.setId("list-container");

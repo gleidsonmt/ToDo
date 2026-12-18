@@ -35,18 +35,15 @@ import java.util.logging.Logger;
 public class LoaderView extends StackPane {
 
     public LoaderView(Launch.MODE mode) {
-//        System.out.println("Launcher.modd3= " + Launcher.mode);
         CircleLoader circleLoader = new Suspense3DCircle();
         getChildren().add(circleLoader);
 
         Setup setup = new Setup(this);
-//        System.out.println("Launcher.modd4= " + Launcher.mode);
-        setup.start(mode);
+        setup.start();
 
         circleLoader.legendProperty().bind(setup.messageProperty());
 
         addEventHandler(LoginEvent.LOGIN, _ -> {
-            Logger.getGlobal().info("LoginEvent");
             var stage = (Stage) getParent().getScene().getWindow();
             FXTrayIcon trayIcon = new FXTrayIcon(stage, Assets.getImage("logo_128.png"));
             trayIcon.addExitItem(I18n.get("tray.exit"), _ -> {

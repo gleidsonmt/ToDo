@@ -8,11 +8,14 @@ import io.github.gleidsonmt.todo.view.nav.DrawerItem;
 import io.github.gleidsonmt.todo.view.nav.SideNav;
 import io.github.gleidsonmt.todo.view.panel.ListRoot;
 import io.github.gleidsonmt.todo.view.panel.Panel;
+import io.github.gleidsonmt.todo.view.panel.containers.Theme;
 import io.github.gleidsonmt.todo.view.panel.events.TaskChangeEvent;
 import io.github.gleidsonmt.todo.view_model.TaskViewModel;
 import io.github.gleidsonmt.todo.view_model.UserViewModel;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.scene.Node;
@@ -47,7 +50,10 @@ public class MainView extends BorderPane {
     private final Panel panel;
     private final ListRoot listRoot;
 
+
+
     public MainView(UserViewModel user) {
+        System.out.println(" Main View creating" );
         setId("main-view");
         if (!user.isLogged()) {
             user.setLogged(true);
@@ -57,8 +63,12 @@ public class MainView extends BorderPane {
         this.panel = new Panel();
         this.sideNav = new SideNav(user);
         this.listRoot = new ListRoot(this);
+
+//        panel.titleIconNameProperty().bind(Bindings.selectString(sideNav.itemSelectedProperty(), "viewModel", "icon"));
+
         init();
         addEventFilters();
+        System.out.println(" Main View created successfull" );
     }
 
     public void init() {
@@ -157,7 +167,7 @@ public class MainView extends BorderPane {
             root.behavior().dialog()
                     .with(WrapperEffect.GRAY)
                     .content(container)
-                    .width(-1)
+                    .width(400)
                     .height(-1)
                     .show();
 
@@ -220,5 +230,8 @@ public class MainView extends BorderPane {
         panel.actualListProperty().bind(sideNav.itemSelectedProperty().map(DrawerItem::getViewModel));
         panel.titleIconNameProperty().bind(Bindings.selectString(sideNav.itemSelectedProperty(), "viewModel", "icon"));
         listRoot.actualListProperty().bind(Bindings.select(sideNav.itemSelectedProperty(), "viewModel"));
+
+        this.panel.themeProperty().bindBidirectional(listRoot.themeProperty());
+
     }
 }

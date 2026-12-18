@@ -12,6 +12,9 @@ import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
 import javafx.concurrent.WorkerStateEvent;
 
+import java.time.LocalDate;
+import java.util.function.Predicate;
+
 /**
  * Description:
  *
@@ -20,67 +23,19 @@ import javafx.concurrent.WorkerStateEvent;
  * <p>
  * Version History: Initial version
  */
-public class DoubleListContainer extends ListContainer {
+public class DoubleListContainer extends SingleContainer {
 
-    private final SingleSection sectionIncomplete;
-    private final AnimatedSection sectionCompleted;
-    private final String query;
+    protected final AnimatedSection sectionCompleted;
 
-    private final DaoTask dao;
-
-    public DoubleListContainer(ListViewModel list, String query) {
+    public DoubleListContainer(ListViewModel list) {
         super(list);
-        this.dao = new DaoTask();
-        this.query = query;
-        this.sectionIncomplete = new SingleSection(list);
         this.sectionCompleted = new AnimatedSection(list);
 
-        this.getChildren().add(0, sectionIncomplete);
         this.getChildren().add(1, sectionCompleted);
     }
 
     @Override
     public Task<ObservableList<ToDoTask>> load() {
-        Task<ObservableList<ToDoTask>> task = dao.fetch(70, 0, query);
-//        System.out.println("query = " + query);
-        new Thread(task).start();
-
-        task.addEventHandler(WorkerStateEvent.WORKER_STATE_SUCCEEDED, _-> {
-            // update list task
-            task.getValue().forEach(el -> data.add(TaskMapper.INSTANCE.toViewModel(el)));
-
-            if (!getChildren().contains(sectionCompleted)) {
-                getChildren().add(1, sectionCompleted);
-            }
-
-            if (getList().getType() == ListType.IMPORTANT) {
-                sectionIncomplete.setList(data.filtered(el -> !el.isCompleted() && el.isImportant()));
-                getChildren().remove(sectionCompleted);
-            } else if (getList().getType() == ListType.DAILY) {
-                sectionIncomplete.setList(data.filtered(el -> !el.isCompleted() && el.isMyDay()));
-                sectionCompleted.setList(data.filtered(TaskViewModel::isCompleted));
-            } else {
-                // filtra os não completos
-                sectionIncomplete.setList(data.filtered(el -> !el.isCompleted() && list.getId() == el.getListID()));
-                // filtra os completos
-                sectionCompleted.setList(data.filtered(el -> el.isCompleted() && list.getId() == el.getListID()));
-//                sectionCompleted.setList(data.filtered(TaskViewModel::isCompleted));.
-            }
-            bind();
-        });
-        return task;
-    }
-
-    private void bind() {
-//        IntegerBinding sizeOfTheFirstSection = Bindings.size(sectionIncomplete.getSortedList());
-//
-//        if (getChildren().contains(sectionCompleted)) {
-//            IntegerBinding sizeOfTheSecondSection = Bindings.size(sectionCompleted.getSortedList());
-//            this.sizeProperty().bind(sizeOfTheFirstSection.add(sizeOfTheSecondSection));
-//        } else {
-//            this.sizeProperty().bind(sizeOfTheFirstSection);
-//        }
-//
-//        this.sizeProperty().addListener((_, _, _) -> this.setSpacing(sizeOfTheFirstSection.get() == 0 ? 0 : 10));
+        throw  new UnsupportedOperationException("Not supported yet.");
     }
 }

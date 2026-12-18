@@ -1,6 +1,8 @@
 package io.github.gleidsonmt.todo.view.panel.containers.sections;
 
+import java.time.LocalDate;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
@@ -8,6 +10,7 @@ import javafx.beans.binding.IntegerBinding;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.collections.ObservableList;
+import javafx.css.PseudoClass;
 import javafx.scene.layout.Pane;
 import org.jetbrains.annotations.ApiStatus.Experimental;
 
@@ -156,6 +159,8 @@ public class SingleSection extends VBox {
     @Experimental
     protected TaskItem loadTask(TaskViewModel viewModel) {
         TaskItem taskItem = new TaskItem(viewModel, listViewModel);
+        var dueDate = taskItem.getViewModel().getDueDate();
+        taskItem.pseudoClassStateChanged(PseudoClass.getPseudoClass("expired"), dueDate != null && dueDate.isBefore(LocalDate.now()));
         if (getParent() instanceof ListContainer container) {
             taskItem.setToggleGroup(container.getGroup());
         }

@@ -27,11 +27,24 @@ Panel {
     -fx-border-color: -fx-accent;
 }
 
+.empty-list-image:color  {
+    -fx-background-color: #00000010;
+}
+
+.empty-list-image:image  {
+    -fx-background-color: #00000050;
+}
+
 .empty-list-image {
-    -fx-background-image: url("../img/check.jpeg");
+    -fx-background-image: url("../img/check.png");
     -fx-background-size: contain;
-    -fx-background-color: #ffffff90;
     -fx-background-repeat: no-repeat;
+    -fx-background-color: transparent;
+    -fx-background-size: 400px;
+    -fx-background-position: center;
+    -fx-background-radius: 100px;
+    -fx-translate-y: -50px;
+    -fx-padding: 10px;
 }
 
 .fake-task-item {
@@ -65,9 +78,25 @@ Panel {
     /*-fx-min-height: 70px;*/
 }
 
+#list-root #list-container .single-selection .task-item:expired {
+    -fx-border-width: 4px;
+    -fx-border-color: -light-gray-2 -light-gray-2 -warning -light-gray-2;
+}
+
+
+#list-root #list-container .single-selection .task-item:expired:completed {
+#list-root #list-container .single-selection .task-item:completed {
+    -fx-border-width: 4px;
+    -fx-border-color: -light-gray-2 -light-gray-2 -light-gray-2 -light-gray-2;
+}
+
+#list-root #list-container .single-selection .task-item:selected:expired:completed,
+#list-root #list-container .single-selection .task-item:selected:expired,
+#list-root #list-container .single-selection .task-item:selected:completed,
 #list-root #list-container .single-selection .task-item:selected {
     -fx-border-width: 4px;
-    -fx-background-color: -light-gray;
+    /*-fx-background-color: -light-gray;*/
+    /*-fx-background-color: derive(-fx-accent, 115%);*/
     -fx-border-color: -light-gray-2 -light-gray-2 -fx-accent -light-gray-2;
     /*-fx-border-color: linear-gradient(*/
     /*        to left,*/

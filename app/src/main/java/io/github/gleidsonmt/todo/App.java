@@ -3,7 +3,6 @@ package io.github.gleidsonmt.todo;
 import io.github.gleidsonmt.glad.HotTools;
 import io.github.gleidsonmt.glad.Launch;
 import io.github.gleidsonmt.glad.base.Root;
-import io.github.gleidsonmt.glad.tail.ClassConverter;
 import io.github.gleidsonmt.glad.theme.Css;
 import io.github.gleidsonmt.glad.theme.Font;
 import io.github.gleidsonmt.glad.theme.ThemeProvider;
@@ -13,23 +12,18 @@ import io.github.gleidsonmt.todo.logger.LogFormatter;
 import io.github.gleidsonmt.todo.utils.Assets;
 import io.github.gleidsonmt.todo.utils.I18n;
 import io.github.gleidsonmt.todo.view.MainView;
-import io.github.gleidsonmt.todo.view.login.LoginView;
 import javafx.application.Application;
 import javafx.application.Platform;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.Locale;
 import java.util.logging.ConsoleHandler;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.Preferences;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * Description:
@@ -51,6 +45,8 @@ public class App extends Application {
 
     @Override
     public void init() throws Exception {
+        Platform.setImplicitExit(false); // mudar para falso quando não estiver em modo desenvolviemnto
+
         ConsoleHandler handler = new ConsoleHandler();
         LogFormatter formatter = new LogFormatter();
 
@@ -75,12 +71,12 @@ public class App extends Application {
         SQLiteConnection.INSTANCE.close();
         Global.removeWindowsRegister();
         Logger.getGlobal().info("Application is closed...");
-        System.exit(0);
+//        Platform.exit();
+//        System.exit(0);
     }
 
     @Override
     public void start(Stage stage) throws Exception {
-        Platform.setImplicitExit(false); // mudar para falso quando nao estiver em modo desenvolviemnto
         I18n.setLocale(Locale.of("pt", "BR"));
 //        I18n.setLocale(Locale.of("en"));
         Preferences prefs = Preferences.userNodeForPackage(App.class);
@@ -89,12 +85,9 @@ public class App extends Application {
 
         Root root = new Root(loaderView);
 
-        root.contentProperty().addListener(new ChangeListener<Node>() {
-            @Override
-            public void changed(ObservableValue<? extends Node> observable, Node oldValue, Node newValue) {
-                if (newValue instanceof MainView mainView) {
-                    mainView.setRight(null);
-                }
+        root.contentProperty().addListener((_, _, newValue) -> {
+            if (newValue instanceof MainView mainView) {
+                mainView.setRight(null);
             }
         });
 
@@ -123,20 +116,27 @@ public class App extends Application {
 //        stage.setMaxHeight(600);
 
         stage.setScene(scene);
-        stage.setTitle("JavaFx ToDo");
 
         List<String> args = getParameters().getRaw();
-//        System.out.println(" = " + System.getProperty("java.io.tmpdir"));
+        System.out.println("System.getProperty(\"java.io.tmpdir\")" + System.getProperty("java.io.tmpdir"));
+        System.out.println("System.getenv(\"APPDATA\") = " + System.getenv("APPDATA"));
+        System.out.println(" System.getProperty(\"user.dir\") = " + System.getProperty("user.dir"));
 
-        System.out.println("last " + Launcher.mode);
+        System.out.println("Paths.get(\".\") = " + Paths.get("."));
+        System.out.println("getClass() = " + getClass());
+        stage.setTitle("JavaFx ToDo");
 
-        if (args.contains("--background")) {
+        System.out.println("args = " + args);
+        Logger.getGlobal().info("args = " + args);
+
+        if (args.contains("background")) {
             // Não faz nada, o app fica rodando só no tray
             System.out.println("Iniciado em segundo plano...");
-            System.out.println("System.getProperty(\"APP\") = " + System.getProperty("APP"));
         } else {
             stage.show(); // Abre a janela se o usuário clicou no ícone
         }
+
         HotTools.init(scene, Launcher.mode);
+
     }
 }

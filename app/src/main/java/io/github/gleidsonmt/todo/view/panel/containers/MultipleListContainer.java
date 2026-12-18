@@ -25,7 +25,7 @@ import javafx.scene.Node;
  * @author Gleidson Neves da Silveira | <a href="mailto:gleidisonmt@gmail.com">gleidisonmt@gmail.com</a> <br>
  * Created on 01/11/2026
  */
-public class MultipleListContainer extends ListContainer {
+public final class MultipleListContainer extends ListContainer {
 
     private final String query;
 

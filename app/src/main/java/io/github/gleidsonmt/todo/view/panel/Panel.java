@@ -76,6 +76,7 @@ public class Panel extends Container {
     private Pane regionLimitBottom;
 
     private final Preferences prefs = Preferences.userNodeForPackage(Panel.class);
+    private final ObjectProperty<Theme> theme = new SimpleObjectProperty<>();
 
     public Panel() {
         this.label = createLabelIcon();
@@ -259,7 +260,12 @@ public class Panel extends Container {
             if (!bar.getChildren().contains(hamb))
                 bar.addRow(0, hamb);
             // GridPane.setColumnIndex(hamb, 0);
-            GridPane.setConstraints(info, 2, 2);
+            GridPane.setConstraints(info, 0, 2);
+
+//            private final DoubleProperty borderTop = new SimpleDoubleProperty(80);
+//            private final DoubleProperty borderBottom = new SimpleDoubleProperty(110);
+//            private final DoubleProperty borderPadding = new SimpleDoubleProperty(50);
+            borderTop.set(150);
 
         }, "<MD");
 
@@ -270,6 +276,7 @@ public class Panel extends Container {
                 GridPane.setRowIndex(el, 0);
             });
             GridPane.setConstraints(info, 1, 2);
+            borderTop.set(80);
         }, ">MD");
 
     }
@@ -345,6 +352,7 @@ public class Panel extends Container {
         }
 
         title.setStyle("-fx-text-fill: " + theme.textColor() + "; ");
+        info.setStyle("-fx-fill: " + theme.textColor() + "; ");
 
 //        this.setStyle("-fx-background-color: -" + theme.getColor());
         if (theme.type().equals(ThemeType.COLOR)) {
@@ -378,6 +386,15 @@ public class Panel extends Container {
         prefs.put("theme-border", theme.border());
         prefs.put("theme-type", theme.type().toString());
         prefs.put("theme-text", theme.textColor());
+        this.theme.setValue(theme);
+    }
+
+    public Theme getTheme() {
+        return theme.get();
+    }
+
+    public ObjectProperty<Theme> themeProperty() {
+        return theme;
     }
 
     public StringProperty titleProperty() {

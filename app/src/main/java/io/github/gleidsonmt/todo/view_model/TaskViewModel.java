@@ -160,13 +160,7 @@ public class TaskViewModel extends ViewModel {
         return converter.toDTO(this);
     }
 
-    public void duplicate() {
-        ToDoTask dto = converter.toDTO(this);
-        System.out.println("this = " + this);
-        System.out.println("viewModel = " + dto);
-//        dao.store(dto);
-//        return viewModel;
-    }
+
 
     public Recurrence getRecurrence() {
         return recurrence.get();

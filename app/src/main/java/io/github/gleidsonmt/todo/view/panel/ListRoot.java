@@ -18,6 +18,7 @@ import javafx.beans.binding.Bindings;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
 import javafx.event.EventHandler;
@@ -43,13 +44,10 @@ public class ListRoot extends VBox {
 
     private final ObjectProperty<ListViewModel> actualList = new SimpleObjectProperty<>();
 
+    private final ObjectProperty<Theme> theme = new SimpleObjectProperty<>();
+
     private final ChangeListener<Number> updateListener = (_, _, val) -> {
         update(val.intValue() == 0);
-    };
-
-    private final ChangeListener<Number> updateAsideViewer = (_, _, newVal) -> {
-        if (aside == null) return;
-        changeRight(newVal.doubleValue());
     };
 
     private final EventHandler<MouseEvent> mouseEventHandler = new EventHandler<>() {
@@ -111,6 +109,12 @@ public class ListRoot extends VBox {
 
         });
 
+        themeProperty().addListener((_, _, newValue) -> emptyContainer.updateTheme(newValue));
+
+        ChangeListener<Number> updateAsideViewer = (_, _, newVal) -> {
+            if (aside == null) return;
+            changeRight(newVal.doubleValue());
+        };
         mainView.widthProperty().addListener(updateAsideViewer);
     }
 
@@ -140,10 +144,17 @@ public class ListRoot extends VBox {
             default -> "list_id = " + list.getId();
         };
 
+
         if (list.getType().equals(ListType.ALL) || list.getType().equals(ListType.COMPLETED)) {
             container = new MultipleListContainer(list, query);
+        } else if (list.getType().equals(ListType.TASKS)) {
+            container = new TaskListContainer(list);
+        } else if (list.getType().equals(ListType.IMPORTANT)) {
+            container = new ImportantContainer(list);
+        } else if (list.getType().equals(ListType.DAILY)) {
+            container = new MyDayListContainer(list);
         } else
-            container = new DoubleListContainer(list, query);
+            container = new DoubleListContainer(list);
 
         Task<ObservableList<ToDoTask>> ts = container.load();
         ts.setOnSucceeded(_ -> update(container.sizeProperty().get() == 0));
@@ -195,5 +206,9 @@ public class ListRoot extends VBox {
 
     public ObservableList<TaskViewModel> getData() {
         return container.getData();
+    }
+
+    public ObjectProperty<Theme> themeProperty() {
+        return theme;
     }
 }

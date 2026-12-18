@@ -110,7 +110,7 @@ jlink {
     // Loading a custom file in build.gradle
     options = listOf("--strip-debug", "--compress", "2", "--no-header-files", "--no-man-pages")
     launcher {
-        name = "JavaFx ToDo"
+        name = "JavaFxToDo"
     }
     jpackage {
         imageOptions = listOf("--icon", project["ICON"] as String)
@@ -122,7 +122,7 @@ jlink {
             "--vendor", project["VENDOR"] as String,
             "--icon", project["ICON"] as String,
             "--win-dir-chooser",
-            "--win-shortcut",
+            "--win-shortcut"
         )
     }
     addExtraDependencies("javafx")
@@ -133,6 +133,7 @@ val requestedTasks = gradle.startParameter.taskNames
 val runMode = when {
     requestedTasks.any { it == "dev" || it.endsWith(":dev") } -> "dev"
     requestedTasks.any { it == "log" || it.endsWith(":log") } -> "log"
+    requestedTasks.any { it == "background" || it.endsWith(":background") } -> "background"
     else -> "run"
 }
 
@@ -150,6 +151,13 @@ tasks.register("dev") {
     description = "Runs the application in development mode."
     dependsOn("run")
 }
+
+tasks.register("background") {
+    group = "application"
+    description = "Runs the application in development mode."
+    dependsOn("run")
+}
+
 
 
 tasks.named<Test>("test") {

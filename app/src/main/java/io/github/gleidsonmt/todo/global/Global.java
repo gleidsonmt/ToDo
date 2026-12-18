@@ -2,7 +2,9 @@
 
 package io.github.gleidsonmt.todo.global;
 
+import io.github.gleidsonmt.glad.Launch;
 import io.github.gleidsonmt.glad.base.Root;
+import io.github.gleidsonmt.todo.Launcher;
 import io.github.gleidsonmt.todo.model.DTO;
 import javafx.application.HostServices;
 import javafx.event.Event;
@@ -13,6 +15,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.Objects;
 import java.util.prefs.Preferences;
 
@@ -41,19 +44,24 @@ public class Global {
         return preferences;
     }
 
+    @Deprecated(forRemoval = true)
     public static boolean isRunningOnExecutable() {
         String processName = ProcessHandle.current().info().command().orElse("");
         return processName.endsWith(".exe") && !processName.contains("java.exe");
     }
 
     private static String getPath() {
-        return new File(new File(System.getProperty("user.dir")), "JavaFx ToDo.exe").toString();
+        return new File(new File(System.getProperty("user.dir")), "JavaFxToDo.exe").toString();
+    }
+
+    private static String getDevPath() {
+        System.out.println("System.getProperty(\"user.dir\") = " + System.getProperty("user.dir"));
+        return System.getProperty("user.dir") + "\\build\\jpackage\\JavaFxToDo\\JavaFxToDo.exe";
     }
 
     private static boolean installOrRemoveWindowsRegister(boolean add) {
-        String regCommand = "reg " + (add ? "add" : "delete") + "\"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"JavaFx ToDo\" /t REG_SZ /d \"\\\""
-                            + getPath() + "\\\" --background\" /f";
-
+        String regCommand = "reg " + (add ? "add" : "delete") + " \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"JavaFxToDo\" /t REG_SZ /d \"\\\""
+                            + (Launcher.mode.equals(Launch.MODE.DEV) ? getDevPath() : getPath()) + "\\\" background\" /f";
 
         try {
             ProcessBuilder pb = new ProcessBuilder("cmd", "/c", regCommand);

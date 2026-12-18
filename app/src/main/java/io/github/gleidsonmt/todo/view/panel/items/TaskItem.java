@@ -1,6 +1,7 @@
 package io.github.gleidsonmt.todo.view.panel.items;
 
 import io.github.gleidsonmt.todo.global.Global;
+import io.github.gleidsonmt.todo.model.ListType;
 import io.github.gleidsonmt.todo.utils.RecurrenceUtils;
 import io.github.gleidsonmt.todo.view.panel.containers.ListContainer;
 import io.github.gleidsonmt.todo.view.panel.containers.sections.SingleSection;
@@ -80,6 +81,7 @@ public class TaskItem extends GridToggle {
         this.setHgap(5);
 
         pseudoClassStateChanged(DETAILS, needDetails.get());
+        pseudoClassStateChanged(PseudoClass.getPseudoClass("completed"), viewModel.isCompleted());
 
         if (needDetails.get()) {
             detailsLayout();
@@ -117,18 +119,19 @@ public class TaskItem extends GridToggle {
                 this.text.getStyleClass().remove("strike");
             }
 
+            pseudoClassStateChanged(PseudoClass.getPseudoClass("completed"), newVal);
             fireEvent(TaskChangeEvent.COMPLETE);
 
-//            this.viewModel.duplicate();
+            // Dupblicate
             if (getViewModel().isCompleted() && getViewModel().getRecurrence() != null) {
-                System.out.println("this.getParent() = " + this.getParent());
-                System.out.println("(this.getParent() instanceof SingleSection) = " + (this.getParent() instanceof SingleSection));
                 TaskViewModel temp = RecurrenceUtils.converge(getViewModel());
                 if (this.getParent().getParent() instanceof ListContainer section) {
-                    section.getData().addAll(temp);
-                    System.out.println("temp = " + temp);
+                    if (!section.getList().getType().equals(ListType.DAILY)) {
+                        section.getData().addAll(temp);
+                    }
+//                    if (!getViewModel().getDueDate().equals(LocalDate.now())) {
+//                    }
                     fireEvent(TaskChangeEvent.ADD, temp);
-
                 }
             }
 
@@ -155,11 +158,11 @@ public class TaskItem extends GridToggle {
     }
 
     private void fireEvent(EventType<TaskChangeEvent> type) {
-       fireEvent( type, this.getViewModel() );
+        fireEvent(type, this.getViewModel());
     }
 
     private void fireEvent(EventType<TaskChangeEvent> type, TaskViewModel viewModel) {
-        Global.fireEvent(this, new TaskChangeEvent(type, viewModel) );
+        Global.fireEvent(this, new TaskChangeEvent(type, viewModel));
     }
 
     private boolean inScene() {
