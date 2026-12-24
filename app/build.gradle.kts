@@ -5,8 +5,9 @@ plugins {
     application
     id("org.openjfx.javafxplugin") version "0.1.0"
     id("org.javamodularity.moduleplugin") version "2.0.0"
-    id("org.beryx.jlink") version "3.1.1"
-    id("com.palantir.git-version") version "3.1.0"
+    id("org.beryx.jlink") version "4.2.0"
+    id("com.palantir.git-version") version "3.2.0"
+
 }
 
 val project = Properties().apply {
