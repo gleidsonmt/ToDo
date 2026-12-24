@@ -84,7 +84,7 @@ dependencies {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(23)
+        languageVersion = JavaLanguageVersion.of(25)
     }
     // The line resolves the problem with the Java Language Server in VS Code, but it is unnecessary for Gradle run.
     // Without this line, Gradle run works, but the Java Language Server in VS Code reports “module not found” for module jars that are on the Gradle module path.
@@ -102,7 +102,7 @@ application {
 }
 
 javafx {
-    version = "25.0.5"
+    version = "27.0.1"
     modules("javafx.controls", "javafx.web", "javafx.fxml", "javafx.graphics", "javafx.swing")
 }
 
