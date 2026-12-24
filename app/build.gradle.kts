@@ -100,6 +100,10 @@ application {
 //    mainClass = "io.github.gleidsonmt.todo.AppLoginTest"
     mainClass = "io.github.gleidsonmt.todo.Launcher"
     mainModule = "io.github.gleidsonmt.todo"
+    applicationDefaultJvmArgs = listOf(
+        "--enable-native-access=javafx.graphics,javafx.web",
+        "--enable-native-access=org.xerial.sqlitejdbc"
+    )
 }
 
 javafx {
