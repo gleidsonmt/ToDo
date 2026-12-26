@@ -55,6 +55,7 @@ public class Panel extends Container {
     private final ScrollPane scroll;
     private final VBox container;
     private final HeaderBar bar;
+    private final GridPane infoBar;
 
     private final InputField inputContainer;
 
@@ -80,12 +81,16 @@ public class Panel extends Container {
     private final Preferences prefs = Preferences.userNodeForPackage(Panel.class);
     private final ObjectProperty<Theme> theme = new SimpleObjectProperty<>();
 
+    private Button settings;
+
     public Panel() {
         this.label = createLabelIcon();
         this.scroll = createScroll();
         this.container = createContainer();
         this.bar = createHeader();
         this.inputContainer = new InputField();
+        this.infoBar = new GridPane();
+        settings = new SettingsButton(this);
 
         setPadding(new Insets(10));
 
@@ -214,7 +219,7 @@ public class Panel extends Container {
     }
 
     public ListRoot getListRoot() {
-        return (ListRoot) this.container.getChildren().getFirst();
+        return this.container.getChildren().contains(infoBar) ? (ListRoot) this.container.getChildren().get(1) : (ListRoot) this.container.getChildren().get(0) ;
     }
 
     private ScrollPane createScroll() {
@@ -248,7 +253,7 @@ public class Panel extends Container {
         regionLimitBottom = createRegionLimit(VPos.BOTTOM, borderBottom.get());
 
         this.getChildren().setAll(scroll, regionLimitTop, regionLimitBottom, bar, inputContainer);
-
+        container.getChildren().add(infoBar);
 
         Button hamb = new Hamburger();
 
@@ -310,14 +315,21 @@ public class Panel extends Container {
     private final Text info = new Text(DateTimeFormatter.ofPattern("EEEE, dd LLLL").format(LocalDate.now()));
 
     private void textInfo(boolean active) {
+        System.out.println("info");
         if (active) {
-            GridPane.setColumnIndex(info, 1);
-            GridPane.setColumnSpan(info, 2);
+            GridPane.setColumnIndex(info, 0);
+
+            GridPane.setColumnIndex(settings, 1);
+
             GridPane.setRowIndex(info, 1);
 //            info.setTranslateX(15);
-//            bar.getChildren().add(info);
+            infoBar.getChildren().addAll(info, settings);
+            GridPane.setHgrow(info, Priority.ALWAYS);
+            GridPane.setHgrow(settings, Priority.ALWAYS);
+            GridPane.setHalignment(settings, HPos.RIGHT);
+            container.getChildren().addFirst(infoBar);
         } else {
-//            bar.getChildren().remove(info);
+            infoBar.getChildren().remove(info);
         }
     }
 
@@ -343,11 +355,10 @@ public class Panel extends Container {
         });
 //        grid.add(title, 1, 0);
 
-        var button = new SettingsButton(this);
-        grid.setRight(button);
+
 
 //        grid.add(button, 2, 0);
-        GridPane.setHalignment(button, HPos.RIGHT);
+//        GridPane.setHalignment(button, HPos.RIGHT);
 
         label.graphicProperty().bind(icon);
 
@@ -364,7 +375,8 @@ public class Panel extends Container {
             icon.getPath().setStyle("-fx-fill: " + theme.textColor() + "; ");
         }
 
-        title.setStyle("-fx-text-fill: " + theme.textColor() + "; ");
+//        title.setStyle("-fx-text-fill: " + theme.textColor() + "; ");
+        title.setStyle("-fx-accent:  " + theme.textColor() + "; ");
         info.setStyle("-fx-fill: " + theme.textColor() + "; ");
 
 //        this.setStyle("-fx-background-color: -" + theme.getColor());
@@ -389,10 +401,10 @@ public class Panel extends Container {
                     BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER,
                     new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, true, true, false, true))));
 
-            regionLimitTop.setEffect(null);
-            regionLimitBottom.setEffect(null);
-            regionLimitTop.setBackground(null);
-            regionLimitBottom.setBackground(null);
+//            regionLimitTop.setEffect(null);
+//            regionLimitBottom.setEffect(null);
+//            regionLimitTop.setBackground(null);
+//            regionLimitBottom.setBackground(null);
 
         }
         prefs.put("theme-color", theme.color());

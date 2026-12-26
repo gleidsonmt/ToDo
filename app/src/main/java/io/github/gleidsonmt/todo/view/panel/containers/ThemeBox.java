@@ -28,7 +28,7 @@ public class ThemeBox extends GridPane {
         var title = new Text("Theme");
         add(title, 0, 0);
         List<Theme> themes = List.of(
-                new Theme(ThemeType.COLOR, "white", "#F5F7FA", "#0085ff"),
+                new Theme(ThemeType.COLOR, "white", "#F5F7FA", "#40cbf2"),
                 new Theme(ThemeType.COLOR, "#33B5E5", "#F5F7FA", "white"),
                 new Theme(ThemeType.COLOR, "#02C852", "#F5F7FA", "white"),
                 new Theme(ThemeType.IMAGE, "background.jpg", "#F5F7FA", "white")

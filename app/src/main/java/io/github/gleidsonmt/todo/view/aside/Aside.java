@@ -22,7 +22,7 @@ public class Aside extends VBox {
         getStyleClass().addAll("aside".split("\\s+"));
         close.getStyleClass().addAll("hover:bg-medium-gray".split("\\s+"));
         getChildren().setAll(new CloseButton(), new Body(viewModel),  new Footer(viewModel));
-        getStyleClass().addAll("w-300 border-medium-gray border-l-1 pd-10 align-center-right".split("\\s+"));
+        getStyleClass().addAll("w-300 border-medium-gray border-l-1  align-center-right".split("\\s+"));
 
         opened.addListener((_, _, newValue) -> {
             if (!newValue) {
