@@ -18,6 +18,8 @@ import io.github.gleidsonmt.todo.view_model.converter.ListNameConverter;
 import javafx.application.Platform;
 import javafx.beans.binding.DoubleBinding;
 import javafx.beans.property.*;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -52,7 +54,7 @@ public class Panel extends Container {
 
     private final ScrollPane scroll;
     private final VBox container;
-    private final GridPane bar;
+    private final HeaderBar bar;
 
     private final InputField inputContainer;
 
@@ -252,31 +254,31 @@ public class Panel extends Container {
 
         this.addBreakpoint((event) -> {
             // body.setLeft(null);
-            if (getChildren().contains(hamb))
-                bar.getChildren().add(hamb);
-            bar.getChildren().forEach(el -> {
-                GridPane.setRowIndex(el, 1);
-            });
-            if (!bar.getChildren().contains(hamb))
-                bar.addRow(0, hamb);
-            // GridPane.setColumnIndex(hamb, 0);
-            GridPane.setConstraints(info, 0, 2);
+//            if (getChildren().contains(hamb))
+//                bar.getChildren().add(hamb);
+//            bar.getChildren().forEach(el -> {
+//                GridPane.setRowIndex(el, 1);
+//            });
+//            if (!bar.getChildren().contains(hamb))
+//                bar.addRow(0, hamb);
+//            // GridPane.setColumnIndex(hamb, 0);
+//            GridPane.setConstraints(info, 0, 2);
 
 //            private final DoubleProperty borderTop = new SimpleDoubleProperty(80);
 //            private final DoubleProperty borderBottom = new SimpleDoubleProperty(110);
 //            private final DoubleProperty borderPadding = new SimpleDoubleProperty(50);
-            borderTop.set(150);
+//            borderTop.set(150);
 
         }, "<MD");
 
         this.addBreakpoint((event) -> {
             // body.setLeft(sideNav);
-            bar.getChildren().remove(hamb);
-            bar.getChildren().forEach(el -> {
-                GridPane.setRowIndex(el, 0);
-            });
-            GridPane.setConstraints(info, 1, 2);
-            borderTop.set(80);
+//            bar.getChildren().remove(hamb);
+//            bar.getChildren().forEach(el -> {
+//                GridPane.setRowIndex(el, 0);
+//            });
+//            GridPane.setConstraints(info, 1, 2);
+//            borderTop.set(80);
         }, ">MD");
 
     }
@@ -313,27 +315,38 @@ public class Panel extends Container {
             GridPane.setColumnSpan(info, 2);
             GridPane.setRowIndex(info, 1);
 //            info.setTranslateX(15);
-            bar.getChildren().add(info);
+//            bar.getChildren().add(info);
         } else {
-            bar.getChildren().remove(info);
+//            bar.getChildren().remove(info);
         }
     }
 
-    private GridPane createHeader() {
+    private HeaderBar createHeader() {
 
-        GridPane grid = new GridPane();
+        HeaderBar grid = new HeaderBar();
 
         title.getStyleClass().addAll("text-accent", "h2", "bold");
 
         title.setStyle("-fx-text-fill: -fx-accent; ");
         GridPane.setHgrow(title, Priority.ALWAYS);
 
-        grid.add(label, 0, 0);
-        grid.add(title, 1, 0);
+//        grid.add(label, 0, 0);
+        grid.setLeft(label);
+        grid.setCenter(title);
+        HeaderBar.setDragType(grid, HeaderDragType.DRAGGABLE_SUBTREE);
+        title.editableProperty().addListener(new ChangeListener<Boolean>() {
+            @Override
+            public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
+                    HeaderBar.setDragType(title, !newValue ? HeaderDragType.DRAGGABLE_SUBTREE : HeaderDragType.NONE);
+
+            }
+        });
+//        grid.add(title, 1, 0);
 
         var button = new SettingsButton(this);
+        grid.setRight(button);
 
-        grid.add(button, 2, 0);
+//        grid.add(button, 2, 0);
         GridPane.setHalignment(button, HPos.RIGHT);
 
         label.graphicProperty().bind(icon);
