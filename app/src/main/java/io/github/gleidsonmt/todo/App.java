@@ -16,6 +16,7 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 import java.nio.file.Paths;
 import java.util.List;
@@ -111,6 +112,7 @@ public class App extends Application {
 
         stage.setMinWidth(400);
         stage.setMinHeight(600);
+        stage.initStyle(StageStyle.EXTENDED);
 
 //        stage.setMaxWidth(1200);
 //        stage.setMaxHeight(600);
