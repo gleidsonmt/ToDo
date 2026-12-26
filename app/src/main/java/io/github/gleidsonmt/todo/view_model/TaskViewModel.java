@@ -43,6 +43,7 @@ public class TaskViewModel extends ViewModel {
     public void save() {
         var converted = convert();
         this.setId(dao.store(converted));
+//        daoRecurrence.store(recurrence.get());
     }
 
     public void storeRecurrence(Recurrence rec) {

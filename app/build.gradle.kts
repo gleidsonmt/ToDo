@@ -7,7 +7,6 @@ plugins {
     id("org.javamodularity.moduleplugin") version "2.0.0"
     id("org.beryx.jlink") version "4.2.0"
     id("com.palantir.git-version") version "3.2.0"
-
 }
 
 val project = Properties().apply {
@@ -18,6 +17,8 @@ group = "io.github.gleidsonmt"
 
 // Get the version from git tags
 val versionDetails: groovy.lang.Closure<com.palantir.gradle.gitversion.VersionDetails> by extra
+//val property = extra[name] as Type' instead. See the Gradle 9.6 upgrading guide.
+//val versionDetails: groovy.lang.Closure<com.palantir.gradle.gitversion.VersionDetails> type versionDetails
 val details = versionDetails()
 version = onlyNumberAndDots(details.lastTag)
 
@@ -81,6 +82,8 @@ dependencies {
     // Use JUnit Jupiter for testing.
     testImplementation(libs.junit.jupiter)
     implementation(libs.guava)
+
+    implementation("org.openjfx:jdk-jsobject:27:win") // fix an error for web
 }
 
 java {
@@ -104,6 +107,7 @@ application {
         "--enable-native-access=javafx.graphics,javafx.web",
         "--enable-native-access=org.xerial.sqlitejdbc"
     )
+
 }
 
 javafx {
@@ -113,6 +117,7 @@ javafx {
 
 jlink {
     // Loading a custom file in build.gradle
+//    jarExclude("netty", "**/license/")
     options = listOf("--strip-debug", "--compress", "2", "--no-header-files", "--no-man-pages")
     launcher {
         name = "JavaFxToDo"
@@ -162,8 +167,6 @@ tasks.register("background") {
     description = "Runs the application in development mode."
     dependsOn("run")
 }
-
-
 
 tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.

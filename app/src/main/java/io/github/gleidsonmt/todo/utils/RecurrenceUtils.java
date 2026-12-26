@@ -23,10 +23,10 @@ public class RecurrenceUtils {
         var dto = task.convert();
         var clone = mapper.toViewModel(dto);
         clone.setCompleted(false);
-        var recurrence = task.getRecurrence();
-
-        var adjustedGap = adjustGap(recurrence, task.getDueDate());
-        clone.setDueDate(adjustedGap);
+//        var recurrence = task.getRecurrence();
+//
+//        var adjustedGap = adjustGap(recurrence, task.getDueDate());
+//        clone.setDueDate(adjustedGap);
 //        clone.setRecurrence(recurrence);
 
         return clone;
@@ -34,11 +34,12 @@ public class RecurrenceUtils {
 
     /**
      * Add days, weeks etc. to your final date.
-     * @param rec The actual recurrence.
+     *
+     * @param rec  The actual recurrence.
      * @param date The date to add.
      * @return The adjusted date.
      */
-    private static LocalDate adjustGap(Recurrence rec, LocalDate date) {
+    public static LocalDate adjustGap(Recurrence rec, LocalDate date) {
         int gap = rec.gap();
         switch (rec.type()) {
             case DAILY, WEEKDAYS -> date = date.plusDays(gap);
@@ -53,7 +54,8 @@ public class RecurrenceUtils {
      * Based on the customizade days of the week, the day can be outside the date.
      * Supose you have a rec with a type of week and a gap of 2.. and the days to complete the task
      * are only Monday and Sunday.. but the add of two weeks will be outside the days.. so you put another days..
-     * @param date The date to modify.
+     *
+     * @param date       The date to modify.
      * @param daysOfWeek The interval of days of the week.
      * @return Adjusted days.
      */
@@ -63,5 +65,9 @@ public class RecurrenceUtils {
         } else {
             return adjustDays(date.plusDays(1), daysOfWeek);
         }
+    }
+
+    public static Recurrence cloneFor(Recurrence rec, long id) {
+        return new Recurrence(0, rec.gap(), rec.type(), rec.daysOfWeek(), id);
     }
 }

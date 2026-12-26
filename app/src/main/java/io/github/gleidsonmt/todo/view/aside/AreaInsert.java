@@ -22,7 +22,7 @@ public class AreaInsert extends TextArea {
             textHelper.setText(newValue);
 
             // Obtém a altura necessária para o texto e adiciona uma margem de respiro
-            double newHeight = textHelper.getLayoutBounds().getHeight() + 80;
+            double newHeight = textHelper.getLayoutBounds().getHeight() + 60;
 
             // Define a nova altura respeitando uma altura mínima
             setPrefHeight(Math.max(newHeight, 60));

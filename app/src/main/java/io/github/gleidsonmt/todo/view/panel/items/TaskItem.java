@@ -2,6 +2,7 @@ package io.github.gleidsonmt.todo.view.panel.items;
 
 import io.github.gleidsonmt.todo.global.Global;
 import io.github.gleidsonmt.todo.model.ListType;
+import io.github.gleidsonmt.todo.model.recurrence.Recurrence;
 import io.github.gleidsonmt.todo.utils.RecurrenceUtils;
 import io.github.gleidsonmt.todo.view.panel.containers.ListContainer;
 import io.github.gleidsonmt.todo.view.panel.containers.sections.SingleSection;
@@ -122,15 +123,38 @@ public class TaskItem extends GridToggle {
             pseudoClassStateChanged(PseudoClass.getPseudoClass("completed"), newVal);
             fireEvent(TaskChangeEvent.COMPLETE);
 
-            // Dupblicate
+            System.out.println("getViewModel().isCompleted() = " + getViewModel().isCompleted());
+            System.out.println("getViewModel().getRecurrence() = " + getViewModel().getRecurrence());
+
+            // Duplicate if the task has a recurrence
             if (getViewModel().isCompleted() && getViewModel().getRecurrence() != null) {
+                // create a new view model based on the actual
                 TaskViewModel temp = RecurrenceUtils.converge(getViewModel());
+                // create a new due date based on the recurrence
+                LocalDate newDueDate = RecurrenceUtils.adjustGap(getViewModel().getRecurrence(), getViewModel().getDueDate());
+
                 if (this.getParent().getParent() instanceof ListContainer section) {
-                    if (!section.getList().getType().equals(ListType.DAILY)) {
-                        section.getData().addAll(temp);
+                    // filter if there's an equal task before than
+                    var has = section.getData().stream().filter(model -> {
+                        if (model.getDueDate() == null) return false;
+                        else {
+                            return getViewModel().getName().equals(model.getName()) && model.getDueDate().isEqual(newDueDate);
+                        }
+//
+                    }).findAny();
+
+                    //  if there's no task with the same name and a duedate before than, add the new task created by the last completd one
+                    if (has.isEmpty()) {
+                        if (!section.getList().getType().equals(ListType.DAILY)) {
+                            section.getData().addAll(temp);
+                            temp.setDueDate(newDueDate);
+                            temp.save();
+                            var rec = RecurrenceUtils.cloneFor(temp.getRecurrence(), temp.getId());
+                            temp.storeRecurrence(rec);
+                            temp.setRecurrence(rec);
+                        }
                     }
-//                    if (!getViewModel().getDueDate().equals(LocalDate.now())) {
-//                    }
+
                     fireEvent(TaskChangeEvent.ADD, temp);
                 }
             }

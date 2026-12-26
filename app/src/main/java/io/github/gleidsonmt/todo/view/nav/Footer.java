@@ -31,7 +31,7 @@ public class Footer extends GridPane {
 
     private void configLayout() {
         label.setPrefWidth(300);
-        label.getStyleClass().addAll("hover-item h5 bold align-center padding-10 cursor-hand".split(" "));
+        label.getStyleClass().addAll("hover-item h5 bold align-center padding-10 cursor-hand border-t-1 border-light-gray-2".split(" "));
         label.setGraphicTextGap(10);
         label.setGraphic(new SVGIcon(Icon.ADD));
         this.getChildren().setAll(label);

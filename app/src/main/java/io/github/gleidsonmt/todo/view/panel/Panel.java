@@ -315,7 +315,6 @@ public class Panel extends Container {
     private final Text info = new Text(DateTimeFormatter.ofPattern("EEEE, dd LLLL").format(LocalDate.now()));
 
     private void textInfo(boolean active) {
-        System.out.println("info");
         if (active) {
             GridPane.setColumnIndex(info, 0);
 

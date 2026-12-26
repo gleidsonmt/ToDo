@@ -128,7 +128,7 @@ public class MainView extends BorderPane {
         this.addEventHandler(TaskChangeEvent.MY_DAY_CHANGED, e -> {
             Logger.getGlobal().info(() -> "[TaskChangeEvent [FILTER], Type = " + e.getEventType() + " ] -> " + e.getModel());
             if (e.getModel().isCompleted()) return;
-            sideNav.get(ListType.DAILY).updateSize( e.getModel().isMyDay() ? 1 : -1);
+            sideNav.get(ListType.DAILY).updateSize(e.getModel().isMyDay() ? 1 : -1);
         });
 
         this.addEventHandler(TaskChangeEvent.FAVORITE_CHANGED, e -> {
@@ -146,7 +146,6 @@ public class MainView extends BorderPane {
         });
 
 
-
         this.addEventFilter(TaskChangeEvent.DELETE_TASK, e -> {
             Logger.getGlobal().info(() -> "[TaskChangeEvent, Type = " + e.getEventType() + " ] -> " + e.getModel());
             Root root = (Root) getScene().getRoot();
@@ -155,9 +154,14 @@ public class MainView extends BorderPane {
             title.getStyleClass().addAll("text-18 bold".split("\\s+"));
 
             HBox buttonsBar = getButtonsBar(e, root);
-            buttonsBar.getStyleClass().addAll("align-center-left spacing-5".split("\\s+"));
+            buttonsBar.getStyleClass().addAll("align-center-right spacing-10".split("\\s+"));
 
-            var flow = new TextFlow(new Text("\"" + e.getModel().getName() + "\" will be deleted permanently"));
+            var intro = new Text("This will permanently delete \n");
+            var nameText = new Text("\"" + e.getModel().getName() + ".\"\n");
+            nameText.setStyle("-fx-font-family: \"Poppins Bold\";");
+            var endText = new Text("This can't be undone.");
+
+            var flow = new TextFlow(intro, nameText, endText);
             VBox container = new VBox(title, flow, buttonsBar);
 
             container.getStyleClass().addAll("bg-background pd-20 align-center-left rounded spacing-10".split("\\s+"));
@@ -190,8 +194,10 @@ public class MainView extends BorderPane {
     }
 
     private @NonNull HBox getButtonsBar(TaskChangeEvent e, Root root) {
-        var confirm = new Button("Confirm");
         var cancel = new Button("Cancel");
+        var confirm = new Button("Delete task");
+
+        confirm.getStyleClass().add("btn-delete");
 
         cancel.setCancelButton(true);
         cancel.setOnAction(_ -> {
@@ -217,7 +223,7 @@ public class MainView extends BorderPane {
             }
         });
 
-        return new HBox(confirm, cancel);
+        return new HBox(cancel, confirm);
     }
 
     public VBox getNav() {

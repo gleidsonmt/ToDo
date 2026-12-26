@@ -241,7 +241,7 @@ public class DrawerItem extends ToggleButton {
             if (!newVal && !this.getViewModel().isFixed()) {
                 viewModel.setName(this.title.getText());
                 this.setEditable(false);
-                this.getViewModel().update();
+//                this.getViewModel().update();
             }
         });
 
