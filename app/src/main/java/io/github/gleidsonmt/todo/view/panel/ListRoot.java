@@ -78,9 +78,7 @@ public class ListRoot extends VBox {
             if (root.isBlocked()) return;
 //            if (!root.behavior().drawer().isShowing()) return;
 
-            root.behavior()
-                    .drawer()
-                    .hide();
+            root.unblock();
 
             mainView.setRight(aside);
         } else {
