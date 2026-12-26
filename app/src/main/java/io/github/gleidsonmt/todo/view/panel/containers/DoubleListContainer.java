@@ -36,6 +36,15 @@ public class DoubleListContainer extends SingleContainer {
 
     @Override
     public Task<ObservableList<ToDoTask>> load() {
-        throw  new UnsupportedOperationException("Not supported yet.");
+        Task<ObservableList<ToDoTask>> task = dao.fetch(70, 0, "list_id = " + list.getId());
+        new Thread(task).start();
+        task.addEventHandler(WorkerStateEvent.WORKER_STATE_SUCCEEDED, _-> {
+            task.getValue().forEach(el -> data.add(TaskMapper.INSTANCE.toViewModel(el)));
+
+            sectionIncomplete.setList(data.filtered(el -> !el.isCompleted() && list.getId() == el.getListID()));
+            sectionCompleted.setList(data.filtered(el -> el.isCompleted() && list.getId() == el.getListID()));
+        });
+
+        return task;
     }
 }
