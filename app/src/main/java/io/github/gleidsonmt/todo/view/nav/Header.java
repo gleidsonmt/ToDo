@@ -52,12 +52,13 @@ public class Header extends GridPane {
         this.name = createNameComponent(user.getName());
         this.options = createOptions(user);
         this.avatarView = new AvatarView();
+        avatarView.setSize(60);
 //        Folder folder = new Folder();
-        Image img = user.getAvatar(80);
+        Image img = user.getAvatar(100);
 //        Image img = folder.getAvatar(user.getImageUrl());
 //
         this.avatarView
-                .setImage(img == null ? Assets.getImage("default_avatar.jpg", 40) : img);
+                .setImage(img == null ? Assets.getImage("default_avatar.jpg", 100) : img);
 //                .setImage(img == null || user.getImageUrl().isBlank() ? Assets.getImage("default_avatar.jpg") : img);
 //
         init();
@@ -95,12 +96,12 @@ public class Header extends GridPane {
         GridPane.setColumnIndex(email, 1);
         GridPane.setRowIndex(email, 1);
         //
-        GridPane.setValignment(name, VPos.TOP);
-        GridPane.setValignment(email, VPos.BOTTOM);
+        GridPane.setValignment(name, VPos.BOTTOM);
+        GridPane.setValignment(email, VPos.TOP);
         //
         GridPane.setHgrow(name, Priority.ALWAYS);
-//        GridPane.setVgrow(email, Priority.ALWAYS);
-//        GridPane.setVgrow(name, Priority.ALWAYS);
+        GridPane.setVgrow(email, Priority.ALWAYS);
+        GridPane.setVgrow(name, Priority.ALWAYS);
 
         this.setHgap(10);
         this.setVgap(2);

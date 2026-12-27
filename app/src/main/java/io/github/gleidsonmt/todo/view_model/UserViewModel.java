@@ -82,7 +82,7 @@ public class UserViewModel extends ViewModel {
     }
 
     public Image getAvatar() {
-        return getAvatar(60);
+        return getAvatar(62);
     }
 
     public Image getAvatar(int size) {
@@ -90,7 +90,7 @@ public class UserViewModel extends ViewModel {
         if (!file.exists()) {
             return Assets.getImage("default_avatar.jpg", size);
         } else {
-            return new Image(String.valueOf(file.toURI()));
+            return new Image(String.valueOf(file.toURI()), size, size, true, true);
         }
     }
 

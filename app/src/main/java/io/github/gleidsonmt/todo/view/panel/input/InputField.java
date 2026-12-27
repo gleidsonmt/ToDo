@@ -53,7 +53,7 @@ public class InputField extends GridPane {
         this.getChildren().addAll(icon, textInput);
 
         StackPane.setAlignment(this, Pos.BOTTOM_CENTER);
-        StackPane.setMargin(this, new Insets(50, 50, 50, 50));
+        StackPane.setMargin(this, new Insets(50, 50, 10, 50));
     }
 
     private void init() {

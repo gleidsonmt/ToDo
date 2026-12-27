@@ -42,7 +42,6 @@ public class MainScene extends Scene {
             Logger.getGlobal().info("Login success, re routing to main view.");
             rt.setContent(new MainView(e.getUser()));
 
-            System.out.println(" LoginEvent.LOGIN ");
             Logger.getGlobal().info("LoginEvent");
             var stage = (Stage) root.getScene().getWindow();
             FXTrayIcon trayIcon = new FXTrayIcon(stage, Assets.getImage("logo_128.png"));

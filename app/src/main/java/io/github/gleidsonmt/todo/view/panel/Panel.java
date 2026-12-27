@@ -93,6 +93,7 @@ public class Panel extends Container {
         settings = new SettingsButton(this);
 
         setPadding(new Insets(10));
+        StackPane.setMargin(settings, new Insets(5));
 
         title.setOnMouseClicked(e -> title.requestFocus());
         title.getStyleClass().add("inside-field");
@@ -120,12 +121,10 @@ public class Panel extends Container {
             if (newValue == null) return;
             label.setDisable(newValue.isFixed());
             title.setEditable(!newValue.isFixed());
-            textInfo(newValue.getType().equals(ListType.DAILY));
+//            textInfo(newValue.getType().equals(ListType.DAILY));
             title.setText(new ListNameConverter().toString(newValue.getName()));
 
         });
-
-
     }
 
     private void updateIcon(boolean svg, String iconName) {
@@ -141,7 +140,6 @@ public class Panel extends Container {
                 prefs.get("theme-color", "#F5F7FA"),
                 prefs.get("theme-text", "#434A54")
         );
-//        prefs.get("theme-color", "white");
         updateTheme(theme);
     }
 
@@ -178,6 +176,7 @@ public class Panel extends Container {
     public void setContent(ListRoot listRoot) {
         // remove and set all children for this list root
         this.container.getChildren().setAll(listRoot);
+        VBox.setMargin(listRoot, new Insets(10,0,0,0));
         listRoot.actualListProperty().addListener((observable, oldValue, newValue) -> this.inputContainer.reset());
 
 //        createBackgroundLines();
@@ -257,10 +256,17 @@ public class Panel extends Container {
 
         regionLimitTop.getChildren().addAll(settings);
         StackPane.setAlignment(settings, Pos.BOTTOM_RIGHT);
+        StackPane.setMargin(settings, new Insets(0,0,10,0));
+        regionLimitTop.getStyleClass().addAll("border-b-2 border-light-gray-2 ".split("\\s+"));
 
         Button hamb = new Hamburger();
 
+        regionLimitTop.getChildren().addFirst(info);
+        StackPane.setAlignment(info, Pos.BOTTOM_LEFT);
+        StackPane.setMargin(info, new Insets(5,20,20,30));
+
         this.addBreakpoint((event) -> {
+            bar.setLeft(hamb);
             // body.setLeft(null);
 //            if (getChildren().contains(hamb))
 //                bar.getChildren().add(hamb);
@@ -280,6 +286,7 @@ public class Panel extends Container {
         }, "<MD");
 
         this.addBreakpoint((event) -> {
+            bar.setLeft(null);
             // body.setLeft(sideNav);
 //            bar.getChildren().remove(hamb);
 //            bar.getChildren().forEach(el -> {
@@ -320,7 +327,6 @@ public class Panel extends Container {
     private void textInfo(boolean active) {
         if (active) {
             GridPane.setColumnIndex(info, 0);
-
             GridPane.setColumnIndex(settings, 1);
 
             GridPane.setRowIndex(info, 1);
@@ -329,7 +335,9 @@ public class Panel extends Container {
             GridPane.setHgrow(info, Priority.ALWAYS);
             GridPane.setHgrow(settings, Priority.ALWAYS);
             GridPane.setHalignment(settings, HPos.RIGHT);
-//            container.getChildren().addFirst(infoBar);
+            regionLimitTop.getChildren().addFirst(info);
+            StackPane.setAlignment(info, Pos.BOTTOM_LEFT);
+            StackPane.setMargin(info, new Insets(5,20,20,30));
         } else {
             infoBar.getChildren().remove(info);
         }
@@ -339,7 +347,7 @@ public class Panel extends Container {
 
         HeaderBar grid = new HeaderBar();
 
-        title.getStyleClass().addAll("text-accent", "h2");
+        title.getStyleClass().addAll("text-accent h2 ".split("\\s+"));
 
         title.setStyle("-fx-text-fill: -fx-accent; -fx-font-family: \"Instrument Sans Bold;\"");
         GridPane.setHgrow(title, Priority.ALWAYS);
@@ -391,7 +399,6 @@ public class Panel extends Container {
 
 //            regionLimitTop.setBackground(new Background(new BackgroundFill(
 //                    Color.web(theme.color()), new CornerRadii(10), Insets.EMPTY
-            System.out.println("theme.color() = " + theme.color());
 //            )));
             regionLimitTop.setStyle("-fx-background-color: linear-gradient(to top, " + theme.color() + "95 0%, #fff 100%); ");
             regionLimitBottom.setEffect(null);
