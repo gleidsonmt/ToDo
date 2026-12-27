@@ -107,7 +107,6 @@ application {
         "--enable-native-access=javafx.graphics,javafx.web",
         "--enable-native-access=org.xerial.sqlitejdbc"
     )
-
 }
 
 javafx {
@@ -172,4 +171,3 @@ tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
 }
-

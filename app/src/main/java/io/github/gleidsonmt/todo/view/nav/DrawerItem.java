@@ -1,13 +1,8 @@
-
-
 package io.github.gleidsonmt.todo.view.nav;
 
-import io.github.gleidsonmt.glad.base.Drawer;
 import io.github.gleidsonmt.glad.controls.icon.Icon;
 import io.github.gleidsonmt.glad.controls.icon.SVGIcon;
-import io.github.gleidsonmt.todo.global.Global;
 import io.github.gleidsonmt.todo.utils.Assets;
-import io.github.gleidsonmt.todo.utils.I18n;
 import io.github.gleidsonmt.todo.view.panel.input.menu.ListContextMenu;
 import io.github.gleidsonmt.todo.view_model.ListViewModel;
 import io.github.gleidsonmt.todo.view_model.converter.ListNameConverter;
@@ -15,11 +10,9 @@ import javafx.beans.binding.Bindings;
 import javafx.beans.property.*;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.event.EventHandler;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Side;
-import javafx.scene.Cursor;
 import javafx.scene.ImageCursor;
 import javafx.scene.Node;
 import javafx.scene.SnapshotParameters;
@@ -30,10 +23,7 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.image.WritableImage;
 import javafx.scene.input.*;
 import javafx.scene.layout.*;
-import javafx.util.StringConverter;
 
-import java.util.Locale;
-import java.util.Properties;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 
@@ -165,8 +155,8 @@ public class DrawerItem extends ToggleButton {
         //
         this.getStyleClass().addAll("custom-drawer-item");
         container.getStyleClass().addAll("list-container");
-        title.getStyleClass().addAll("font-instagram-medium", "h5");
-        number.getStyleClass().addAll("h5", "bold");
+        title.getStyleClass().addAll("h5");
+        number.getStyleClass().addAll("number-icon", "h5", "font-instrument-bold", "align-center");
         number.setStyle("-fx-font-weight: bold; -fx-fill: -fx-accent;");
 
         iconSelector.setMaxSize(5, 30);

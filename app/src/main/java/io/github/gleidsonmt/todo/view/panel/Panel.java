@@ -75,8 +75,8 @@ public class Panel extends Container {
     private final Label label;
     private final ObjectProperty<Node> icon = new SimpleObjectProperty<>();
 
-    private Pane regionLimitTop;
-    private Pane regionLimitBottom;
+    private StackPane regionLimitTop;
+    private StackPane regionLimitBottom;
 
     private final Preferences prefs = Preferences.userNodeForPackage(Panel.class);
     private final ObjectProperty<Theme> theme = new SimpleObjectProperty<>();
@@ -255,6 +255,9 @@ public class Panel extends Container {
         this.getChildren().setAll(scroll, regionLimitTop, regionLimitBottom, bar, inputContainer);
         container.getChildren().add(infoBar);
 
+        regionLimitTop.getChildren().addAll(settings);
+        StackPane.setAlignment(settings, Pos.BOTTOM_RIGHT);
+
         Button hamb = new Hamburger();
 
         this.addBreakpoint((event) -> {
@@ -288,8 +291,8 @@ public class Panel extends Container {
 
     }
 
-    private Pane createRegionLimit(VPos pos, double borderLimit) {
-        Pane regionLimit = new Pane();
+    private StackPane createRegionLimit(VPos pos, double borderLimit) {
+        StackPane regionLimit = new StackPane();
         regionLimit.setMaxHeight(borderLimit);
         regionLimit.setMaxWidth(Region.USE_PREF_SIZE);
         regionLimit.prefWidthProperty().bind(this.widthProperty().subtract(35));
@@ -322,11 +325,11 @@ public class Panel extends Container {
 
             GridPane.setRowIndex(info, 1);
 //            info.setTranslateX(15);
-            infoBar.getChildren().addAll(info, settings);
+            infoBar.getChildren().addAll(info);
             GridPane.setHgrow(info, Priority.ALWAYS);
             GridPane.setHgrow(settings, Priority.ALWAYS);
             GridPane.setHalignment(settings, HPos.RIGHT);
-            container.getChildren().addFirst(infoBar);
+//            container.getChildren().addFirst(infoBar);
         } else {
             infoBar.getChildren().remove(info);
         }
@@ -336,9 +339,9 @@ public class Panel extends Container {
 
         HeaderBar grid = new HeaderBar();
 
-        title.getStyleClass().addAll("text-accent", "h2", "bold");
+        title.getStyleClass().addAll("text-accent", "h2");
 
-        title.setStyle("-fx-text-fill: -fx-accent; ");
+        title.setStyle("-fx-text-fill: -fx-accent; -fx-font-family: \"Instrument Sans Bold;\"");
         GridPane.setHgrow(title, Priority.ALWAYS);
 
 //        grid.add(label, 0, 0);
@@ -375,7 +378,7 @@ public class Panel extends Container {
         }
 
 //        title.setStyle("-fx-text-fill: " + theme.textColor() + "; ");
-        title.setStyle("-fx-accent:  " + theme.textColor() + "; ");
+        title.setStyle("-fx-accent:  " + theme.textColor() + "; -fx-font-family: \"Instrument Sans Bold\";");
         info.setStyle("-fx-fill: " + theme.textColor() + "; ");
 
 //        this.setStyle("-fx-background-color: -" + theme.getColor());
@@ -386,9 +389,11 @@ public class Panel extends Container {
 //        regionLimitTop.setStyle("-fx-background-color: -" + theme.getColor());
             regionLimitTop.setEffect(null);
 
-            regionLimitTop.setBackground(new Background(new BackgroundFill(
-                    Color.web(theme.color()), new CornerRadii(10), Insets.EMPTY
-            )));
+//            regionLimitTop.setBackground(new Background(new BackgroundFill(
+//                    Color.web(theme.color()), new CornerRadii(10), Insets.EMPTY
+            System.out.println("theme.color() = " + theme.color());
+//            )));
+            regionLimitTop.setStyle("-fx-background-color: linear-gradient(to top, " + theme.color() + "95 0%, #fff 100%); ");
             regionLimitBottom.setEffect(null);
 
 //        regionLimitBottom.setStyle("-fx-background-color: -" + theme.color());

@@ -61,7 +61,7 @@ public class SectionTitle extends GridPane {
 
             RotateTransition transition = new RotateTransition();
             transition.setNode(this.arrow);
-            transition.setDuration(Duration.millis(100));
+            transition.setDuration(Duration.millis(350));
 
             if (newVal) { // show the items
                 transition.setToAngle(0);

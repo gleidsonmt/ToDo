@@ -43,7 +43,7 @@ public class Header extends GridPane {
 
         Label keyButton = new Label();
         keyButton.setGraphic(new SVGIcon(_icon, Color.WHITE, 1.2));
-        keyButton.getStyleClass().addAll("bg-[derive(-mint,30%)] h-40 w-40 align-center text-white round".split("\\s+"));
+        keyButton.getStyleClass().addAll("bg-[derive(-mint,30%)] h-40 w-40 align-center icon-white round".split("\\s+"));
 
         text.getStyleClass().addAll("h3", "title");
 

@@ -48,8 +48,8 @@ public class Header extends GridPane {
 
     public Header(UserViewModel user) {
         setMinHeight(60);
-        this.email = createEmailComponent(user.getName());
-        this.name = createNameComponent(user.getUsername());
+        this.email = createEmailComponent(user.getUsername());
+        this.name = createNameComponent(user.getName());
         this.options = createOptions(user);
         this.avatarView = new AvatarView();
 //        Folder folder = new Folder();
@@ -95,26 +95,26 @@ public class Header extends GridPane {
         GridPane.setColumnIndex(email, 1);
         GridPane.setRowIndex(email, 1);
         //
-        GridPane.setValignment(name, VPos.BOTTOM);
-        GridPane.setValignment(email, VPos.TOP);
+        GridPane.setValignment(name, VPos.TOP);
+        GridPane.setValignment(email, VPos.BOTTOM);
         //
-        GridPane.setHgrow(email, Priority.ALWAYS);
-        GridPane.setVgrow(name, Priority.ALWAYS);
-        GridPane.setVgrow(email, Priority.ALWAYS);
+        GridPane.setHgrow(name, Priority.ALWAYS);
+//        GridPane.setVgrow(email, Priority.ALWAYS);
+//        GridPane.setVgrow(name, Priority.ALWAYS);
 
         this.setHgap(10);
         this.setVgap(2);
 
         // VBox.setMargin(this, new Insets(10));
-        VBox.setMargin(this, new Insets(0, 5, 20, 5));
+        VBox.setMargin(this, new Insets(10, 5, 20, 5));
     }
 
     private GridPane createEmailComponent(String _text) {
         Text text = new Text(_text);
-        text.getStyleClass().addAll("h6");
+        text.getStyleClass().addAll("h6", "font-instrument");
 
         SVGIcon svgIcon = new SVGIcon(Icon.EXPAND_ALL);
-        svgIcon.setScale(0.8);
+        svgIcon.setScale(0.6);
 
         GridPane container = new GridPane();
         container.setHgap(5);
@@ -129,7 +129,7 @@ public class Header extends GridPane {
     private Label createNameComponent(String _text) {
         Label text = new Label(_text);
         text.setWrapText(true);
-        text.getStyleClass().addAll("h5", "bold");
+        text.getStyleClass().addAll("h5", "font-instrument-bold");
         return text;
     }
 
@@ -139,7 +139,7 @@ public class Header extends GridPane {
 
         MenuItem menuLogout = new MenuItem(I18n.get("menu.logout"));
         menuLogout.getStyleClass().add("menu-item-first");
-        menuLogout.setGraphic(new SVGIcon(Icon.LOG_OUT));
+        menuLogout.setGraphic(new SVGIcon(Icon.LOG_OUT, 0.8));
 
         menuLogout.setOnAction(e -> {
             // Adicionar novo evento de view change

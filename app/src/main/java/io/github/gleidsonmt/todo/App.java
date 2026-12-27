@@ -19,6 +19,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.logging.ConsoleHandler;
@@ -94,10 +95,15 @@ public class App extends Application {
 
         Scene scene = new MainScene(root, width, height);
 
-        ThemeProvider.install(scene, Css.ALL, Font.INSTAGRAM, Font.POPPINS);
+        ThemeProvider.install(scene, Css.ALL, Font.INSTAGRAM, Font.POPPINS, Font.INSTRUMENT);
 
-        scene.getStylesheets().add(Assets.getCss("app.css"));
-        scene.getStylesheets().add(Assets.getCss("tailwind.css"));
+        scene.getStylesheets().addAll(
+                Assets.getCss("app.css"),
+                Assets.getCss("drawer.css"),
+                Assets.getCss("panel.css"),
+                Assets.getCss("aside.css"),
+                Assets.getCss("tailwind.css")
+        );
 
         stage.getIcons().setAll(Assets.getImage("logo_128.png"));
 
@@ -105,6 +111,8 @@ public class App extends Application {
             prefs.putDouble(WIDTH_KEY, stage.getWidth());
             prefs.putDouble(HEIGHT_KEY, stage.getHeight());
             prefs.putBoolean("MAXIMIZED", stage.isMaximized());
+
+
         });
 
         stage.setMaximized(prefs.getBoolean("MAXIMIZED", false));
