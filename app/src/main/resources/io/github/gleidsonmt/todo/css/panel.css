@@ -1,0 +1,14 @@
+
+.panel {
+
+}
+
+#list-root #list-container .single-selection .animated-section-title,
+#list-root #list-container .single-selection .task-item {
+    -fx-background-color: -fx-background;
+    -fx-border-color: -light-gray-2;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-border-insets: -1px;
+    -fx-border-width: 3px;
+}
