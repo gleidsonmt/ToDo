@@ -50,10 +50,7 @@ public class MainView extends BorderPane {
     private final Panel panel;
     private final ListRoot listRoot;
 
-
-
     public MainView(UserViewModel user) {
-        System.out.println(" Main View creating" );
         setId("main-view");
         if (!user.isLogged()) {
             user.setLogged(true);
@@ -64,11 +61,8 @@ public class MainView extends BorderPane {
         this.sideNav = new SideNav(user);
         this.listRoot = new ListRoot(this);
 
-//        panel.titleIconNameProperty().bind(Bindings.selectString(sideNav.itemSelectedProperty(), "viewModel", "icon"));
-
         init();
         addEventFilters();
-        System.out.println(" Main View created successfull" );
     }
 
     public void init() {
@@ -86,14 +80,20 @@ public class MainView extends BorderPane {
 
             var root = (Root) getScene().getRoot();
 
+
             root.addBreakpoint((_) -> {
                 setLeft(null);
             }, "<MD");
 
             root.addBreakpoint((_) -> {
-                if (!root.isBlocked()) root.unblock();
+                if (!root.isBlocked()) {
+                    root.unblock();
+                    root.behavior().drawer().hide();
+                }
                 setLeft(sideNav);
             }, ">MD");
+
+            root.update();
         });
     }
 
@@ -202,7 +202,6 @@ public class MainView extends BorderPane {
         cancel.setCancelButton(true);
         cancel.setOnAction(_ -> {
             root.behavior().dialog().hide();
-            root.behavior().drawer().hide();
             root.unblock();
         });
         confirm.setOnAction(_ -> {
