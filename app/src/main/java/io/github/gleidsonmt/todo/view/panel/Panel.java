@@ -5,8 +5,6 @@ import io.github.gleidsonmt.glad.base.responsive.Container;
 import io.github.gleidsonmt.glad.controls.button.Button;
 import io.github.gleidsonmt.glad.controls.icon.Icon;
 import io.github.gleidsonmt.glad.controls.icon.SVGIcon;
-import io.github.gleidsonmt.todo.App;
-import io.github.gleidsonmt.todo.model.ListType;
 import io.github.gleidsonmt.todo.utils.Assets;
 import io.github.gleidsonmt.todo.utils.IconUtils;
 import io.github.gleidsonmt.todo.view.panel.containers.BackgroundLines;
@@ -92,15 +90,14 @@ public class Panel extends Container {
         this.infoBar = new GridPane();
         settings = new SettingsButton(this);
 
-        setPadding(new Insets(10));
-        StackPane.setMargin(settings, new Insets(5));
+        configLayout();
+        registerListeners();
 
         title.setOnMouseClicked(e -> title.requestFocus());
         title.getStyleClass().add("inside-field");
+    }
 
-        label.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
-
-
+    private void registerListeners() {
         title.focusedProperty().addListener((observable, oldValue, newValue) -> {
             if (actualList.get() == null) return;
             if (actualList.get().isFixed()) return;
@@ -111,7 +108,6 @@ public class Panel extends Container {
                 if (title.getSelectedText() == null) title.selectAll();
             }
         });
-        configLayout();
 
         this.iconName.addListener((observable, oldValue, newValue) -> {
             updateIcon(!title.isEditable(), newValue);
@@ -121,9 +117,7 @@ public class Panel extends Container {
             if (newValue == null) return;
             label.setDisable(newValue.isFixed());
             title.setEditable(!newValue.isFixed());
-//            textInfo(newValue.getType().equals(ListType.DAILY));
             title.setText(new ListNameConverter().toString(newValue.getName()));
-
         });
     }
 
@@ -176,13 +170,13 @@ public class Panel extends Container {
     public void setContent(ListRoot listRoot) {
         // remove and set all children for this list root
         this.container.getChildren().setAll(listRoot);
-        VBox.setMargin(listRoot, new Insets(10,0,0,0));
+        VBox.setMargin(listRoot, new Insets(10, 0, 0, 0));
         listRoot.actualListProperty().addListener((observable, oldValue, newValue) -> this.inputContainer.reset());
 
 //        createBackgroundLines();
     }
 
-    BackgroundLines backgroundLines = new BackgroundLines(prefHeightProperty(), Insets.EMPTY);
+    private BackgroundLines backgroundLines = new BackgroundLines(prefHeightProperty(), Insets.EMPTY);
 
     public void createLines(boolean val) {
         createBackgroundLines();
@@ -218,7 +212,7 @@ public class Panel extends Container {
     }
 
     public ListRoot getListRoot() {
-        return this.container.getChildren().contains(infoBar) ? (ListRoot) this.container.getChildren().get(1) : (ListRoot) this.container.getChildren().get(0) ;
+        return this.container.getChildren().contains(infoBar) ? (ListRoot) this.container.getChildren().get(1) : (ListRoot) this.container.getChildren().get(0);
     }
 
     private ScrollPane createScroll() {
@@ -245,6 +239,9 @@ public class Panel extends Container {
     private void configLayout() {
         this.setId("panel");
 
+        setPadding(new Insets(10));
+        StackPane.setMargin(settings, new Insets(5));
+
         this.scroll.setContent(this.container);
         VBox.setVgrow(this.container, Priority.ALWAYS);
 
@@ -256,45 +253,24 @@ public class Panel extends Container {
 
         regionLimitTop.getChildren().addAll(settings);
         StackPane.setAlignment(settings, Pos.BOTTOM_RIGHT);
-        StackPane.setMargin(settings, new Insets(0,0,10,0));
+        StackPane.setMargin(settings, new Insets(0, 0, 10, 0));
         regionLimitTop.getStyleClass().addAll("border-b-2 border-light-gray-2 ".split("\\s+"));
 
         Button hamb = new Hamburger();
 
         regionLimitTop.getChildren().addFirst(info);
         StackPane.setAlignment(info, Pos.BOTTOM_LEFT);
-        StackPane.setMargin(info, new Insets(5,20,20,30));
+        StackPane.setMargin(info, new Insets(5, 20, 20, 30));
 
-        this.addBreakpoint((event) -> {
-            bar.setLeft(hamb);
-            // body.setLeft(null);
-//            if (getChildren().contains(hamb))
-//                bar.getChildren().add(hamb);
-//            bar.getChildren().forEach(el -> {
-//                GridPane.setRowIndex(el, 1);
-//            });
-//            if (!bar.getChildren().contains(hamb))
-//                bar.addRow(0, hamb);
-//            // GridPane.setColumnIndex(hamb, 0);
-//            GridPane.setConstraints(info, 0, 2);
+        Platform.runLater(() -> {
+            this.addBreakpoint((event) -> {
+                bar.setLeft(hamb);
+            }, "<MD");
 
-//            private final DoubleProperty borderTop = new SimpleDoubleProperty(80);
-//            private final DoubleProperty borderBottom = new SimpleDoubleProperty(110);
-//            private final DoubleProperty borderPadding = new SimpleDoubleProperty(50);
-//            borderTop.set(150);
-
-        }, "<MD");
-
-        this.addBreakpoint((event) -> {
-            bar.setLeft(null);
-            // body.setLeft(sideNav);
-//            bar.getChildren().remove(hamb);
-//            bar.getChildren().forEach(el -> {
-//                GridPane.setRowIndex(el, 0);
-//            });
-//            GridPane.setConstraints(info, 1, 2);
-//            borderTop.set(80);
-        }, ">MD");
+            this.addBreakpoint((event) -> {
+                bar.setLeft(label);
+            }, ">MD");
+        });
 
     }
 
@@ -337,7 +313,7 @@ public class Panel extends Container {
             GridPane.setHalignment(settings, HPos.RIGHT);
             regionLimitTop.getChildren().addFirst(info);
             StackPane.setAlignment(info, Pos.BOTTOM_LEFT);
-            StackPane.setMargin(info, new Insets(5,20,20,30));
+            StackPane.setMargin(info, new Insets(5, 20, 20, 30));
         } else {
             infoBar.getChildren().remove(info);
         }
@@ -359,17 +335,17 @@ public class Panel extends Container {
         title.editableProperty().addListener(new ChangeListener<Boolean>() {
             @Override
             public void changed(ObservableValue<? extends Boolean> observable, Boolean oldValue, Boolean newValue) {
-                    HeaderBar.setDragType(title, !newValue ? HeaderDragType.DRAGGABLE_SUBTREE : HeaderDragType.NONE);
+                HeaderBar.setDragType(title, !newValue ? HeaderDragType.DRAGGABLE_SUBTREE : HeaderDragType.NONE);
 
             }
         });
 //        grid.add(title, 1, 0);
 
 
-
 //        grid.add(button, 2, 0);
 //        GridPane.setHalignment(button, HPos.RIGHT);
 
+        label.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
         label.graphicProperty().bind(icon);
 
         grid.setMaxHeight(15);
